@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /keranjang
+Disallow: /pesanan-saya
+Disallow: /pesanan-berhasil
+Disallow: /masuk
+Disallow: /daftar
+Disallow: /lupa-sandi

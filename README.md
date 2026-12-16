@@ -80,11 +80,10 @@ npm run build           # tsc --noEmit + vite build
 - Props: `status` (`"Diproses" | "Dikirim" | "Selesai" | "Dibatalkan"`; ubah dari data pesanan dengan `keStatusPelacak`), `nomor?` (tertulis di stiker paket), `ringkas?` (tanpa pojok judul dan daftar tahap), `berhentiDi?` (stasiun tempat paket berhenti saat dibatalkan, `"Diproses"` atau `"Dikirim"`).
 - Aksesibel (`role="img"` + label, status juga berupa teks), mengikuti *prefers-reduced-motion*, dan berhenti bergerak saat tidak terlihat.
 - `iso-kit.ts` dan `iso.css` adalah kit ilustrasi isometrik berlisensi MIT.
-
 ## Ulasan & Rating
 - **Siapa yang boleh mengulas:** hanya pembeli yang masuk akun dan punya pesanan berstatus **Selesai** yang memuat produk itu. Satu ulasan per produk per pesanan. Pemilik bisa mengubah atau menghapus ulasannya sendiri. Belum masuk / belum membeli / pesanan belum selesai → formulir diganti teks singkat yang menjelaskan alasannya.
 - **Detail Produk:** rating kecil di bawah harga (tautan ke ulasan), ringkasan (rata-rata, jumlah ulasan, batang sebaran 5 sampai 1), formulir (input bintang berupa radio group: Tab lalu panah kiri/kanan), dan daftar ulasan terbaru dulu. Komponen di `src/komponen/ulasan/`.
 - **Kartu produk:** bintang SVG + angka di Koleksi, "Mungkin kamu suka", Favorit, dan section Rating Tertinggi. Tidak tampil kalau produk belum punya ulasan.
 - **Beranda › Rating Tertinggi** (`src/sections/RatingTertinggi.tsx`): setelah Kacamata, sebelum Cerita. Maksimal 6 produk dengan rata-rata tertinggi, **minimal 2 ulasan**; seri → ulasan lebih banyak dulu, lalu yang diulas paling baru. Tidak ada yang memenuhi syarat → section dan pemisahnya tidak dirender, penomoran kembali ke 8 section.
 - **Admin › Ulasan** (`/admin/ulasan`): tabel produk, pengguna, bintang, komentar, tanggal; saring per bintang, cari, urutkan; hapus dengan konfirmasi (rating di toko langsung dihitung ulang).
-- **Data:** ulasan disimpan di database lewat `src/layanan/ulasanApi.ts` → `/api/ulasan` (login diperlukan untuk menulis).
+- **Data:** ulasan disimpan di database lewat `src/layanan/ulasanApi.ts` → `/api/ulasan` (login diperlukan untuk menulis). tes

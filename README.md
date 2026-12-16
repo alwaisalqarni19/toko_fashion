@@ -1,4 +1,4 @@
-# AISANCE — Toko Fashion (Front End + Backend)
+# AISANCE  Toko Fashion (Front End + Backend)
 
 Project akhir website toko fashion. **Front end:** Vite + React + TypeScript, GSAP, React Router. **Backend:** Express 5 + Supabase (PostgreSQL).
 Panduan lengkap: `PANDUAN.md`.

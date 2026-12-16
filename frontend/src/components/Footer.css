@@ -1,0 +1,74 @@
+.footer {
+  background: var(--latar-gelap);
+  color: var(--teks-di-gelap);
+  padding: 64px var(--tepi) 28px;
+}
+
+.footer__atas {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+/* Logo utama (bertumpuk), ukuran sedang */
+.footer__logo {
+  display: block;
+  width: clamp(170px, 20vw, 250px);
+  height: auto;
+  margin: 0 0 8px -6px; /* SVG punya ruang kosong kiri; digeser sedikit supaya sejajar teks */
+}
+
+.footer__slogan {
+  margin: 16px 0 0;
+  max-width: 36ch;
+  color: var(--warna-pasir-redup);
+}
+
+/* Kata script pink sebagai aksen */
+.footer__script {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-script);
+  font-size: 22px;
+  color: var(--aksen);
+}
+
+/* Dua kolom menu berdampingan */
+.footer__kolom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 56px;
+}
+
+.footer__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.footer__judul-kolom {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warna-pasir-redup);
+}
+
+.footer__menu a {
+  font-size: 15px;
+  transition: color var(--transisi);
+}
+.footer__menu a:hover {
+  color: var(--aksen);
+}
+
+.footer__bawah {
+  margin: 56px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgb(240 229 219 / 0.2);
+  font-size: 13px;
+  color: var(--warna-pasir-redup);
+}

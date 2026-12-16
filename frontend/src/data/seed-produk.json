@@ -1,0 +1,2687 @@
+{
+  "produk": [
+    {
+      "id": "look1-1",
+      "nama": "Tank Top Rib",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 359000,
+      "deskripsi": "Atasan dari look \"Lagi di Luar\".",
+      "gambar": "hero/baju/baju-01-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 3
+        },
+        {
+          "ukuran": "M",
+          "stok": 7
+        },
+        {
+          "ukuran": "L",
+          "stok": 6
+        },
+        {
+          "ukuran": "XL",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "look1-2",
+      "nama": "Kemeja Garis Oversize",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 739000,
+      "deskripsi": "Atasan dari look \"Lagi di Luar\".",
+      "gambar": "hero/baju/baju-01-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 8
+        },
+        {
+          "ukuran": "L",
+          "stok": 7
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "look1-3",
+      "nama": "Ikat Pinggang Anyam",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Aksesori",
+      "harga": 319000,
+      "deskripsi": "Aksesori dari look \"Lagi di Luar\".",
+      "gambar": "hero/baju/baju-01-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "Satu ukuran",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "look2-1",
+      "nama": "Jaket Trucker Korduroi",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Luaran",
+      "harga": 1419000,
+      "deskripsi": "Luaran dari look \"Sinyal Lemah\".",
+      "gambar": "hero/baju/baju-02-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 8
+        },
+        {
+          "ukuran": "L",
+          "stok": 7
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "look2-2",
+      "nama": "Celana Pendek Lipit",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 639000,
+      "deskripsi": "Bawahan dari look \"Sinyal Lemah\".",
+      "gambar": "hero/baju/baju-02-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 5
+        },
+        {
+          "ukuran": "M",
+          "stok": 9
+        },
+        {
+          "ukuran": "L",
+          "stok": 8
+        },
+        {
+          "ukuran": "XL",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "look2-3",
+      "nama": "Mokasin Suede",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 1179000,
+      "deskripsi": "Sepatu dari look \"Sinyal Lemah\".",
+      "gambar": "hero/baju/baju-02-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 11
+        },
+        {
+          "ukuran": "41",
+          "stok": 0
+        },
+        {
+          "ukuran": "42",
+          "stok": 3
+        },
+        {
+          "ukuran": "43",
+          "stok": 4
+        },
+        {
+          "ukuran": "44",
+          "stok": 5
+        },
+        {
+          "ukuran": "45",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "look3-1",
+      "nama": "Jaket Fleece Zip",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 919000,
+      "deskripsi": "Atasan dari look \"Jalan Santai\".",
+      "gambar": "hero/baju/baju-03-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 5
+        },
+        {
+          "ukuran": "M",
+          "stok": 9
+        },
+        {
+          "ukuran": "L",
+          "stok": 8
+        },
+        {
+          "ukuran": "XL",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "look3-2",
+      "nama": "Celana Pendek Hiking",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 579000,
+      "deskripsi": "Bawahan dari look \"Jalan Santai\".",
+      "gambar": "hero/baju/baju-03-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 6
+        },
+        {
+          "ukuran": "M",
+          "stok": 10
+        },
+        {
+          "ukuran": "L",
+          "stok": 9
+        },
+        {
+          "ukuran": "XL",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "look3-3",
+      "nama": "Sneakers Mesh",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 1239000,
+      "deskripsi": "Sepatu dari look \"Jalan Santai\".",
+      "gambar": "hero/baju/baju-03-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 0
+        },
+        {
+          "ukuran": "41",
+          "stok": 3
+        },
+        {
+          "ukuran": "42",
+          "stok": 4
+        },
+        {
+          "ukuran": "43",
+          "stok": 5
+        },
+        {
+          "ukuran": "44",
+          "stok": 6
+        },
+        {
+          "ukuran": "45",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "look4-1",
+      "nama": "Jaket Anorak Kuning",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Luaran",
+      "harga": 1279000,
+      "deskripsi": "Luaran dari look \"Lowbat\".",
+      "gambar": "hero/baju/baju-04-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 6
+        },
+        {
+          "ukuran": "M",
+          "stok": 10
+        },
+        {
+          "ukuran": "L",
+          "stok": 9
+        },
+        {
+          "ukuran": "XL",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "look4-2",
+      "nama": "Jogger Fleece",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 719000,
+      "deskripsi": "Bawahan dari look \"Lowbat\".",
+      "gambar": "hero/baju/baju-04-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 7
+        },
+        {
+          "ukuran": "M",
+          "stok": 11
+        },
+        {
+          "ukuran": "L",
+          "stok": 10
+        },
+        {
+          "ukuran": "XL",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "look4-3",
+      "nama": "Sandal Tebal",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 839000,
+      "deskripsi": "Sepatu dari look \"Lowbat\".",
+      "gambar": "hero/baju/baju-04-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 3
+        },
+        {
+          "ukuran": "41",
+          "stok": 4
+        },
+        {
+          "ukuran": "42",
+          "stok": 5
+        },
+        {
+          "ukuran": "43",
+          "stok": 6
+        },
+        {
+          "ukuran": "44",
+          "stok": 7
+        },
+        {
+          "ukuran": "45",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "look5-1",
+      "nama": "Turtleneck Rajut Navy",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 1179000,
+      "deskripsi": "Atasan dari look \"Belum Dibalas\".",
+      "gambar": "hero/baju/baju-05-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 7
+        },
+        {
+          "ukuran": "M",
+          "stok": 11
+        },
+        {
+          "ukuran": "L",
+          "stok": 10
+        },
+        {
+          "ukuran": "XL",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "look5-2",
+      "nama": "Celana Wol",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 1059000,
+      "deskripsi": "Bawahan dari look \"Belum Dibalas\".",
+      "gambar": "hero/baju/baju-05-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 8
+        },
+        {
+          "ukuran": "M",
+          "stok": 0
+        },
+        {
+          "ukuran": "L",
+          "stok": 11
+        },
+        {
+          "ukuran": "XL",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "look5-3",
+      "nama": "Sepatu Mary Jane Kulit",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 1339000,
+      "deskripsi": "Sepatu dari look \"Belum Dibalas\".",
+      "gambar": "hero/baju/baju-05-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 4
+        },
+        {
+          "ukuran": "41",
+          "stok": 5
+        },
+        {
+          "ukuran": "42",
+          "stok": 6
+        },
+        {
+          "ukuran": "43",
+          "stok": 7
+        },
+        {
+          "ukuran": "44",
+          "stok": 8
+        },
+        {
+          "ukuran": "45",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "look6-1",
+      "nama": "Blazer Korduroi",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Luaran",
+      "harga": 1559000,
+      "deskripsi": "Luaran dari look \"Analog\".",
+      "gambar": "hero/baju/baju-06-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 8
+        },
+        {
+          "ukuran": "M",
+          "stok": 0
+        },
+        {
+          "ukuran": "L",
+          "stok": 11
+        },
+        {
+          "ukuran": "XL",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "look6-2",
+      "nama": "Jeans Slim Hitam",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 979000,
+      "deskripsi": "Bawahan dari look \"Analog\".",
+      "gambar": "hero/baju/baju-06-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 9
+        },
+        {
+          "ukuran": "M",
+          "stok": 3
+        },
+        {
+          "ukuran": "L",
+          "stok": 0
+        },
+        {
+          "ukuran": "XL",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "look6-3",
+      "nama": "Desert Boots",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 1459000,
+      "deskripsi": "Sepatu dari look \"Analog\".",
+      "gambar": "hero/baju/baju-06-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 5
+        },
+        {
+          "ukuran": "41",
+          "stok": 6
+        },
+        {
+          "ukuran": "42",
+          "stok": 7
+        },
+        {
+          "ukuran": "43",
+          "stok": 8
+        },
+        {
+          "ukuran": "44",
+          "stok": 9
+        },
+        {
+          "ukuran": "45",
+          "stok": 10
+        }
+      ]
+    },
+    {
+      "id": "look7-1",
+      "nama": "Hoodie Hitam Washed",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 859000,
+      "deskripsi": "Atasan dari look \"Putar Ulang\".",
+      "gambar": "hero/baju/baju-07-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 9
+        },
+        {
+          "ukuran": "M",
+          "stok": 3
+        },
+        {
+          "ukuran": "L",
+          "stok": 0
+        },
+        {
+          "ukuran": "XL",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "look7-2",
+      "nama": "Celana Carpenter",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 939000,
+      "deskripsi": "Bawahan dari look \"Putar Ulang\".",
+      "gambar": "hero/baju/baju-07-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "look7-3",
+      "nama": "Sneakers Retro",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 1159000,
+      "deskripsi": "Sepatu dari look \"Putar Ulang\".",
+      "gambar": "hero/baju/baju-07-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 6
+        },
+        {
+          "ukuran": "41",
+          "stok": 7
+        },
+        {
+          "ukuran": "42",
+          "stok": 8
+        },
+        {
+          "ukuran": "43",
+          "stok": 9
+        },
+        {
+          "ukuran": "44",
+          "stok": 10
+        },
+        {
+          "ukuran": "45",
+          "stok": 11
+        }
+      ]
+    },
+    {
+      "id": "look8-1",
+      "nama": "Kemeja Linen",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 759000,
+      "deskripsi": "Atasan dari look \"Lagi Cuti\".",
+      "gambar": "hero/baju/baju-08-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "look8-2",
+      "nama": "Celana Bermuda Lipit",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 679000,
+      "deskripsi": "Bawahan dari look \"Lagi Cuti\".",
+      "gambar": "hero/baju/baju-08-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 11
+        },
+        {
+          "ukuran": "M",
+          "stok": 5
+        },
+        {
+          "ukuran": "L",
+          "stok": 4
+        },
+        {
+          "ukuran": "XL",
+          "stok": 10
+        }
+      ]
+    },
+    {
+      "id": "look8-3",
+      "nama": "Sandal Kulit",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 619000,
+      "deskripsi": "Sepatu dari look \"Lagi Cuti\".",
+      "gambar": "hero/baju/baju-08-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 7
+        },
+        {
+          "ukuran": "41",
+          "stok": 8
+        },
+        {
+          "ukuran": "42",
+          "stok": 9
+        },
+        {
+          "ukuran": "43",
+          "stok": 10
+        },
+        {
+          "ukuran": "44",
+          "stok": 11
+        },
+        {
+          "ukuran": "45",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "look9-1",
+      "nama": "Kaus Rugby",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Atasan",
+      "harga": 879000,
+      "deskripsi": "Atasan dari look \"Peta Kertas\".",
+      "gambar": "hero/baju/baju-09-1.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 11
+        },
+        {
+          "ukuran": "M",
+          "stok": 5
+        },
+        {
+          "ukuran": "L",
+          "stok": 4
+        },
+        {
+          "ukuran": "XL",
+          "stok": 10
+        }
+      ]
+    },
+    {
+      "id": "look9-2",
+      "nama": "Celana Khaki",
+      "kategori": "pria",
+      "rak": "lookbook",
+      "jenis": "Bawahan",
+      "harga": 839000,
+      "deskripsi": "Bawahan dari look \"Peta Kertas\".",
+      "gambar": "hero/baju/baju-09-2.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 0
+        },
+        {
+          "ukuran": "M",
+          "stok": 6
+        },
+        {
+          "ukuran": "L",
+          "stok": 5
+        },
+        {
+          "ukuran": "XL",
+          "stok": 11
+        }
+      ]
+    },
+    {
+      "id": "look9-3",
+      "nama": "Sneakers Suede",
+      "kategori": "sepatu",
+      "rak": "lookbook",
+      "jenis": "Sepatu",
+      "harga": 1219000,
+      "deskripsi": "Sepatu dari look \"Peta Kertas\".",
+      "gambar": "hero/baju/baju-09-3.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 8
+        },
+        {
+          "ukuran": "41",
+          "stok": 9
+        },
+        {
+          "ukuran": "42",
+          "stok": 10
+        },
+        {
+          "ukuran": "43",
+          "stok": 11
+        },
+        {
+          "ukuran": "44",
+          "stok": 0
+        },
+        {
+          "ukuran": "45",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "w-blazer-hitam",
+      "nama": "Blazer Hitam Klasik",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 1290000,
+      "deskripsi": "Wol tebal dengan potongan tegas. Cocok buat kerja, tetap enak dipakai jalan.",
+      "gambar": "produk/wanita-blazer-hitam.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 0
+        },
+        {
+          "ukuran": "L",
+          "stok": 2
+        },
+        {
+          "ukuran": "XL",
+          "stok": 1
+        }
+      ]
+    },
+    {
+      "id": "w-trench-gading",
+      "nama": "Trench Coat Gading",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 1590000,
+      "deskripsi": "Trench panjang warna gading dengan sabuk. Ringan, jatuhnya rapi.",
+      "gambar": "produk/wanita-trench-gading.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "w-slip-marun",
+      "nama": "Slip Dress Sutra Marun",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 990000,
+      "deskripsi": "Sutra halus warna marun, tali tipis. Pas buat acara malam.",
+      "gambar": "produk/wanita-slip-marun.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 3
+        },
+        {
+          "ukuran": "M",
+          "stok": 7
+        },
+        {
+          "ukuran": "L",
+          "stok": 6
+        },
+        {
+          "ukuran": "XL",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "w-blazer-taupe",
+      "nama": "Blazer Wol Taupe",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 1190000,
+      "deskripsi": "Blazer oversized warna taupe. Gampang dipadukan dengan apa saja.",
+      "gambar": "produk/wanita-blazer-taupe.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 7
+        },
+        {
+          "ukuran": "M",
+          "stok": 11
+        },
+        {
+          "ukuran": "L",
+          "stok": 10
+        },
+        {
+          "ukuran": "XL",
+          "stok": 10
+        }
+      ]
+    },
+    {
+      "id": "w-slip-sampanye",
+      "nama": "Slip Dress Sampanye",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 890000,
+      "deskripsi": "Satin warna sampanye dengan potongan miring, jatuhnya mengikuti badan.",
+      "gambar": "produk/wanita-slip-sampanye.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 6
+        },
+        {
+          "ukuran": "M",
+          "stok": 10
+        },
+        {
+          "ukuran": "L",
+          "stok": 9
+        },
+        {
+          "ukuran": "XL",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "w-slip-mutiara",
+      "nama": "Slip Dress Mutiara",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 950000,
+      "deskripsi": "Sutra warna mutiara yang lembut. Simpel, tapi tetap mencuri perhatian.",
+      "gambar": "produk/wanita-slip-mutiara.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 3
+        },
+        {
+          "ukuran": "M",
+          "stok": 7
+        },
+        {
+          "ukuran": "L",
+          "stok": 6
+        },
+        {
+          "ukuran": "XL",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "w-trench-taupe",
+      "nama": "Trench Coat Taupe",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 1490000,
+      "deskripsi": "Trench wol warna taupe, kancing dobel dan sabuk. Hangat tanpa berat.",
+      "gambar": "produk/wanita-trench-taupe.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 7
+        },
+        {
+          "ukuran": "M",
+          "stok": 11
+        },
+        {
+          "ukuran": "L",
+          "stok": 10
+        },
+        {
+          "ukuran": "XL",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "w-gaun-marun",
+      "nama": "Gaun Satin Marun",
+      "kategori": "wanita",
+      "rak": "wanita",
+      "jenis": "Pakaian",
+      "harga": 1290000,
+      "deskripsi": "Gaun satin panjang dengan kerut di dada. Siap untuk malam spesial.",
+      "gambar": "produk/wanita-gaun-marun.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 0
+        },
+        {
+          "ukuran": "M",
+          "stok": 0
+        },
+        {
+          "ukuran": "L",
+          "stok": 0
+        },
+        {
+          "ukuran": "XL",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "s-suede-hitam",
+      "nama": "Sneakers Suede Hitam",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1290000,
+      "deskripsi": "Suede hitam penuh dengan jahitan bergelombang. Kalem, cocok buat apa saja.",
+      "gambar": "sepatu/sneakers-suede-hitam.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 6
+        },
+        {
+          "ukuran": "41",
+          "stok": 7
+        },
+        {
+          "ukuran": "42",
+          "stok": 8
+        },
+        {
+          "ukuran": "43",
+          "stok": 9
+        },
+        {
+          "ukuran": "44",
+          "stok": 10
+        },
+        {
+          "ukuran": "45",
+          "stok": 11
+        },
+        {
+          "ukuran": "46",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "s-low-hitam-putih",
+      "nama": "Sneakers Low Hitam Putih",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1490000,
+      "deskripsi": "Mesh dan kulit hitam di atas sol putih tebal. Empuk dipakai seharian.",
+      "gambar": "sepatu/sneakers-low-hitam-putih.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 0
+        },
+        {
+          "ukuran": "41",
+          "stok": 2
+        },
+        {
+          "ukuran": "42",
+          "stok": 1
+        },
+        {
+          "ukuran": "43",
+          "stok": 0
+        },
+        {
+          "ukuran": "44",
+          "stok": 3
+        },
+        {
+          "ukuran": "45",
+          "stok": 5
+        },
+        {
+          "ukuran": "46",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "s-runner-cokelat",
+      "nama": "Runner Cokelat",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1590000,
+      "deskripsi": "Runner suede cokelat dan mesh hitam, sol chunky warna krem.",
+      "gambar": "sepatu/runner-cokelat.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 0
+        },
+        {
+          "ukuran": "41",
+          "stok": 3
+        },
+        {
+          "ukuran": "42",
+          "stok": 4
+        },
+        {
+          "ukuran": "43",
+          "stok": 5
+        },
+        {
+          "ukuran": "44",
+          "stok": 6
+        },
+        {
+          "ukuran": "45",
+          "stok": 7
+        },
+        {
+          "ukuran": "46",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "s-suede-zaitun",
+      "nama": "Sneakers Suede Zaitun",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1290000,
+      "deskripsi": "Model suede yang sama dalam warna zaitun yang hangat.",
+      "gambar": "sepatu/sneakers-suede-zaitun.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 8
+        },
+        {
+          "ukuran": "41",
+          "stok": 9
+        },
+        {
+          "ukuran": "42",
+          "stok": 10
+        },
+        {
+          "ukuran": "43",
+          "stok": 11
+        },
+        {
+          "ukuran": "44",
+          "stok": 0
+        },
+        {
+          "ukuran": "45",
+          "stok": 3
+        },
+        {
+          "ukuran": "46",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "s-low-navy",
+      "nama": "Sneakers Low Navy",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1490000,
+      "deskripsi": "Versi navy dari sneakers low favorit, sol tetap putih bersih.",
+      "gambar": "sepatu/sneakers-low-navy.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 9
+        },
+        {
+          "ukuran": "41",
+          "stok": 10
+        },
+        {
+          "ukuran": "42",
+          "stok": 11
+        },
+        {
+          "ukuran": "43",
+          "stok": 0
+        },
+        {
+          "ukuran": "44",
+          "stok": 3
+        },
+        {
+          "ukuran": "45",
+          "stok": 4
+        },
+        {
+          "ukuran": "46",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "s-runner-abu-biru",
+      "nama": "Runner Abu Biru",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1590000,
+      "deskripsi": "Runner chunky dengan suede abu kebiruan.",
+      "gambar": "sepatu/runner-abu-biru.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 8
+        },
+        {
+          "ukuran": "41",
+          "stok": 9
+        },
+        {
+          "ukuran": "42",
+          "stok": 10
+        },
+        {
+          "ukuran": "43",
+          "stok": 11
+        },
+        {
+          "ukuran": "44",
+          "stok": 0
+        },
+        {
+          "ukuran": "45",
+          "stok": 3
+        },
+        {
+          "ukuran": "46",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "s-suede-marun",
+      "nama": "Sneakers Suede Marun",
+      "kategori": "sepatu",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1290000,
+      "deskripsi": "Suede marun yang tegas, enak dipadukan dengan denim.",
+      "gambar": "sepatu/sneakers-suede-marun.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 6
+        },
+        {
+          "ukuran": "41",
+          "stok": 7
+        },
+        {
+          "ukuran": "42",
+          "stok": 8
+        },
+        {
+          "ukuran": "43",
+          "stok": 9
+        },
+        {
+          "ukuran": "44",
+          "stok": 10
+        },
+        {
+          "ukuran": "45",
+          "stok": 11
+        },
+        {
+          "ukuran": "46",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "sw-mantel-navy",
+      "nama": "Mantel Wol Navy",
+      "kategori": "pria",
+      "rak": "streetwear",
+      "jenis": "Pakaian",
+      "harga": 1290000,
+      "deskripsi": "Mantel wol navy berkancing dua, sablon tulisan di punggung.",
+      "gambar": "streetwear/mantel-navy-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "sw-hoodie-abu",
+      "nama": "Hoodie Abu Grafis",
+      "kategori": "pria",
+      "rak": "streetwear",
+      "jenis": "Pakaian",
+      "harga": 649000,
+      "deskripsi": "Hoodie fleece abu dengan sablon tulisan besar.",
+      "gambar": "streetwear/hoodie-abu-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 3
+        },
+        {
+          "ukuran": "M",
+          "stok": 7
+        },
+        {
+          "ukuran": "L",
+          "stok": 6
+        },
+        {
+          "ukuran": "XL",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "sw-hoodie-hitam",
+      "nama": "Hoodie Hitam Bintang",
+      "kategori": "pria",
+      "rak": "streetwear",
+      "jenis": "Pakaian",
+      "harga": 649000,
+      "deskripsi": "Hoodie hitam washed dengan grafis bintang.",
+      "gambar": "streetwear/hoodie-hitam-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 8
+        },
+        {
+          "ukuran": "L",
+          "stok": 7
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "sw-sweatshirt-krem",
+      "nama": "Sweatshirt Krem",
+      "kategori": "pria",
+      "rak": "streetwear",
+      "jenis": "Pakaian",
+      "harga": 549000,
+      "deskripsi": "Sweatshirt crewneck krem, potongan oversize.",
+      "gambar": "streetwear/sweatshirt-krem-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "sw-hoodie-hijau",
+      "nama": "Hoodie Hijau Varsity",
+      "kategori": "pria",
+      "rak": "streetwear",
+      "jenis": "Pakaian",
+      "harga": 649000,
+      "deskripsi": "Hoodie hijau botol dengan tulisan varsity krem.",
+      "gambar": "streetwear/hoodie-hijau-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 0
+        },
+        {
+          "ukuran": "M",
+          "stok": 6
+        },
+        {
+          "ukuran": "L",
+          "stok": 5
+        },
+        {
+          "ukuran": "XL",
+          "stok": 11
+        }
+      ]
+    },
+    {
+      "id": "sw-kaos-reign",
+      "nama": "Kaos Hitam Reign",
+      "kategori": "pria",
+      "rak": "streetwear",
+      "jenis": "Pakaian",
+      "harga": 349000,
+      "deskripsi": "Kaos jersey hitam, kerah rib pink, sablon 'Reign'.",
+      "gambar": "streetwear/kaos-reign-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 8
+        },
+        {
+          "ukuran": "M",
+          "stok": 0
+        },
+        {
+          "ukuran": "L",
+          "stok": 11
+        },
+        {
+          "ukuran": "XL",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "t-cokelat",
+      "nama": "Tas Hobo Suede Cokelat",
+      "kategori": "tas",
+      "rak": "tas",
+      "jenis": "Tas",
+      "harga": 1890000,
+      "deskripsi": "Tas hobo suede cokelat dengan aksen logam emas.",
+      "gambar": "tas/tas-cokelat-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "Satu ukuran",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "t-zaitun",
+      "nama": "Tas Bahu Zaitun",
+      "kategori": "tas",
+      "rak": "tas",
+      "jenis": "Tas",
+      "harga": 1490000,
+      "deskripsi": "Tas bahu ramping warna zaitun, muat barang harian.",
+      "gambar": "tas/tas-zaitun-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "Satu ukuran",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "t-hijau",
+      "nama": "Tas Bucket Hijau",
+      "kategori": "tas",
+      "rak": "tas",
+      "jenis": "Tas",
+      "harga": 1690000,
+      "deskripsi": "Tas bucket kulit hijau dengan tali pendek.",
+      "gambar": "tas/tas-hijau-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "Satu ukuran",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "t-oranye",
+      "nama": "Tas Bahu Oranye",
+      "kategori": "tas",
+      "rak": "tas",
+      "jenis": "Tas",
+      "harga": 1590000,
+      "deskripsi": "Tas bahu kulit oranye berbentuk bulan sabit.",
+      "gambar": "tas/tas-oranye-depan.webp",
+      "ukuran": [
+        {
+          "ukuran": "Satu ukuran",
+          "stok": 10
+        }
+      ]
+    },
+    {
+      "id": "p-sneakers-krem",
+      "nama": "Sneakers Low Krem",
+      "kategori": "pria",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1490000,
+      "deskripsi": "Sneakers low-top warna krem, aksen cokelat dan pink.",
+      "gambar": "pria/produk-sneakers-krem.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 3
+        },
+        {
+          "ukuran": "41",
+          "stok": 4
+        },
+        {
+          "ukuran": "42",
+          "stok": 5
+        },
+        {
+          "ukuran": "43",
+          "stok": 6
+        },
+        {
+          "ukuran": "44",
+          "stok": 7
+        },
+        {
+          "ukuran": "45",
+          "stok": 8
+        },
+        {
+          "ukuran": "46",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "p-sneakers-kulit-putih",
+      "nama": "Sneakers Kulit Putih",
+      "kategori": "pria",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1490000,
+      "deskripsi": "Sneakers kulit putih dengan kerah hitam dan aksen merah.",
+      "gambar": "pria/produk-sneakers-kulit-putih.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 6
+        },
+        {
+          "ukuran": "41",
+          "stok": 7
+        },
+        {
+          "ukuran": "42",
+          "stok": 8
+        },
+        {
+          "ukuran": "43",
+          "stok": 9
+        },
+        {
+          "ukuran": "44",
+          "stok": 10
+        },
+        {
+          "ukuran": "45",
+          "stok": 11
+        },
+        {
+          "ukuran": "46",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "p-sneakers-hitam",
+      "nama": "Sneakers Hitam Low",
+      "kategori": "pria",
+      "rak": "sepatu",
+      "jenis": "Sepatu",
+      "harga": 1490000,
+      "deskripsi": "Sneakers hitam low-top, sol putih.",
+      "gambar": "pria/produk-sneakers-hitam.webp",
+      "ukuran": [
+        {
+          "ukuran": "40",
+          "stok": 11
+        },
+        {
+          "ukuran": "41",
+          "stok": 0
+        },
+        {
+          "ukuran": "42",
+          "stok": 3
+        },
+        {
+          "ukuran": "43",
+          "stok": 4
+        },
+        {
+          "ukuran": "44",
+          "stok": 5
+        },
+        {
+          "ukuran": "45",
+          "stok": 6
+        },
+        {
+          "ukuran": "46",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "p-kaus-hitam-reign",
+      "nama": "Kaus Hitam Reign",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Atasan",
+      "harga": 349000,
+      "deskripsi": "Kaus jersey hitam, kerah rib pink, sablon 'Reign'.",
+      "gambar": "pria/produk-kaus-hitam-reign.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "p-sweatshirt-krem",
+      "nama": "Sweatshirt Krem",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Atasan",
+      "harga": 549000,
+      "deskripsi": "Sweatshirt crewneck warna krem, sablon kecil di dada.",
+      "gambar": "pria/produk-sweatshirt-krem.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 8
+        },
+        {
+          "ukuran": "L",
+          "stok": 7
+        },
+        {
+          "ukuran": "XL",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "p-hoodie-hijau-varsity",
+      "nama": "Hoodie Hijau Varsity",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Atasan",
+      "harga": 649000,
+      "deskripsi": "Hoodie hijau botol dengan tulisan varsity krem.",
+      "gambar": "pria/produk-hoodie-hijau-varsity.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 11
+        },
+        {
+          "ukuran": "M",
+          "stok": 5
+        },
+        {
+          "ukuran": "L",
+          "stok": 4
+        },
+        {
+          "ukuran": "XL",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "p-hoodie-abu-grafis",
+      "nama": "Hoodie Abu Grafis",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Atasan",
+      "harga": 649000,
+      "deskripsi": "Hoodie abu dengan sablon tulisan besar.",
+      "gambar": "pria/produk-hoodie-abu-grafis.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 6
+        },
+        {
+          "ukuran": "M",
+          "stok": 10
+        },
+        {
+          "ukuran": "L",
+          "stok": 9
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "p-hoodie-hitam-bintang",
+      "nama": "Hoodie Hitam Bintang",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Atasan",
+      "harga": 649000,
+      "deskripsi": "Hoodie hitam dengan grafis bintang abu.",
+      "gambar": "pria/produk-hoodie-hitam-bintang.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-tengkorak",
+      "nama": "Kaus Tengkorak Bersayap",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 449000,
+      "deskripsi": "Kaus washed abu dengan sablon tengkorak bersayap.",
+      "gambar": "produk/rak-pria-kaus-tengkorak.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 5
+        },
+        {
+          "ukuran": "M",
+          "stok": 9
+        },
+        {
+          "ukuran": "L",
+          "stok": 8
+        },
+        {
+          "ukuran": "XL",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-polos-hitam",
+      "nama": "Kaus Polos Tebal — Hitam",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 349000,
+      "deskripsi": "Kaus katun tebal warna hitam, potongan boxy.",
+      "gambar": "produk/rak-pria-kaus-polos-hitam.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 8
+        },
+        {
+          "ukuran": "M",
+          "stok": 0
+        },
+        {
+          "ukuran": "L",
+          "stok": 11
+        },
+        {
+          "ukuran": "XL",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-polos-putih",
+      "nama": "Kaus Polos Tebal — Putih",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 349000,
+      "deskripsi": "Kaus katun tebal warna putih, potongan boxy.",
+      "gambar": "produk/rak-pria-kaus-polos-putih.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 9
+        },
+        {
+          "ukuran": "M",
+          "stok": 3
+        },
+        {
+          "ukuran": "L",
+          "stok": 0
+        },
+        {
+          "ukuran": "XL",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-panjang-logo",
+      "nama": "Kaus Lengan Panjang Logo",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 499000,
+      "deskripsi": "Kaus lengan panjang washed dengan logo kecil di dada.",
+      "gambar": "produk/rak-pria-kaus-panjang-logo.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 11
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-mawar-rantai",
+      "nama": "Kaus Mawar & Rantai",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 479000,
+      "deskripsi": "Kaus hitam dengan sablon mawar dan rantai.",
+      "gambar": "produk/rak-pria-kaus-mawar-rantai.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 3
+        },
+        {
+          "ukuran": "M",
+          "stok": 7
+        },
+        {
+          "ukuran": "L",
+          "stok": 6
+        },
+        {
+          "ukuran": "XL",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "r-jaket-varsity",
+      "nama": "Jaket Varsity",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 1990000,
+      "deskripsi": "Jaket varsity merah dengan lengan krem.",
+      "gambar": "produk/rak-pria-jaket-varsity.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 8
+        },
+        {
+          "ukuran": "L",
+          "stok": 7
+        },
+        {
+          "ukuran": "XL",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-panjang-norestock",
+      "nama": "Kaus Lengan Panjang No Restocks",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 529000,
+      "deskripsi": "Kaus lengan panjang putih, tulisan di lengan.",
+      "gambar": "produk/rak-pria-kaus-panjang-norestock.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 3
+        },
+        {
+          "ukuran": "M",
+          "stok": 7
+        },
+        {
+          "ukuran": "L",
+          "stok": 6
+        },
+        {
+          "ukuran": "XL",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "r-hoodie-logo",
+      "nama": "Hoodie Logo Lengkung",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 849000,
+      "deskripsi": "Hoodie hitam dengan logo besar melengkung.",
+      "gambar": "produk/rak-pria-hoodie-logo.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 4
+        },
+        {
+          "ukuran": "M",
+          "stok": 8
+        },
+        {
+          "ukuran": "L",
+          "stok": 7
+        },
+        {
+          "ukuran": "XL",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "r-kaus-hati-berduri",
+      "nama": "Kaus Hati Berduri",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 449000,
+      "deskripsi": "Kaus washed abu dengan sablon hati berduri.",
+      "gambar": "produk/rak-pria-kaus-hati-berduri.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 9
+        },
+        {
+          "ukuran": "M",
+          "stok": 3
+        },
+        {
+          "ukuran": "L",
+          "stok": 0
+        },
+        {
+          "ukuran": "XL",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "r-hoodie-zip-hitam",
+      "nama": "Hoodie Ritsleting Hitam",
+      "kategori": "pria",
+      "rak": "pria",
+      "jenis": "Pakaian",
+      "harga": 899000,
+      "deskripsi": "Hoodie ritsleting hitam dengan jahitan merah.",
+      "gambar": "produk/rak-pria-hoodie-zip-hitam.webp",
+      "ukuran": [
+        {
+          "ukuran": "S",
+          "stok": 10
+        },
+        {
+          "ukuran": "M",
+          "stok": 4
+        },
+        {
+          "ukuran": "L",
+          "stok": 3
+        },
+        {
+          "ukuran": "XL",
+          "stok": 7
+        }
+      ]
+    },
+    {
+      "id": "k-bingkai-kotak-lila",
+      "nama": "Bingkai Kotak Lila",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 489000,
+      "deskripsi": "Bingkai asetat lila bening, bentuk kotak tebal. Dari look \"Sore Lila\".",
+      "gambar": "kacamata/produk/bingkai-kotak-lila.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 4
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 7
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "k-lensa-warna",
+      "nama": "Upgrade Lensa Warna",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 199000,
+      "deskripsi": "Lensa berwarna lila lembut untuk bingkai pilihanmu. Dari look \"Sore Lila\".",
+      "gambar": "kacamata/produk/lensa-warna.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 6
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 9
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "k-kotak-kulit",
+      "nama": "Kotak Kacamata Kulit",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 179000,
+      "deskripsi": "Kotak lipat kulit sintetis lila, tutup magnet. Dari look \"Sore Lila\".",
+      "gambar": "kacamata/produk/kotak-kulit.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 5
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 8
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "k-bingkai-cat-eye-hitam",
+      "nama": "Bingkai Cat-Eye Hitam",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 459000,
+      "deskripsi": "Bingkai cat-eye hitam dengan aksen paku kecil di ujung. Dari look \"Galeri Hitam\".",
+      "gambar": "kacamata/produk/bingkai-cat-eye-hitam.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 3
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 6
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "k-lensa-polarisasi",
+      "nama": "Upgrade Lensa Polarisasi",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 249000,
+      "deskripsi": "Lensa gelap terpolarisasi, mengurangi silau di jalan. Dari look \"Galeri Hitam\".",
+      "gambar": "kacamata/produk/lensa-polarisasi.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 5
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 8
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "k-tali-satin",
+      "nama": "Tali Kacamata Satin",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 129000,
+      "deskripsi": "Tali kacamata satin abu, ujung karet anti-lepas. Dari look \"Galeri Hitam\".",
+      "gambar": "kacamata/produk/tali-satin.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 6
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 9
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "k-bingkai-bulat-kawat",
+      "nama": "Bingkai Bulat Kawat",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 399000,
+      "deskripsi": "Bingkai kawat perak tipis, bentuk bulat klasik. Dari look \"Abu Lembut\".",
+      "gambar": "kacamata/produk/bingkai-bulat-kawat.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 4
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 6
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 3
+        }
+      ]
+    },
+    {
+      "id": "k-lensa-anti-radiasi",
+      "nama": "Upgrade Lensa Anti Radiasi",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 179000,
+      "deskripsi": "Lensa penyaring cahaya biru, enak buat lama di depan layar. Dari look \"Abu Lembut\".",
+      "gambar": "kacamata/produk/lensa-anti-radiasi.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 7
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 10
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "k-kantong-mikrofiber",
+      "nama": "Kantong Mikrofiber",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 59000,
+      "deskripsi": "Kantong serut mikrofiber, sekalian buat lap lensa. Dari look \"Abu Lembut\".",
+      "gambar": "kacamata/produk/kantong-mikrofiber.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 8
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 12
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 8
+        }
+      ]
+    },
+    {
+      "id": "k-bingkai-oval-emas",
+      "nama": "Bingkai Oval Emas",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 529000,
+      "deskripsi": "Bingkai logam warna emas, bentuk oval ramping. Dari look \"Kantor Lavender\".",
+      "gambar": "kacamata/produk/bingkai-oval-emas.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 3
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 5
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "k-semprotan-lensa",
+      "nama": "Semprotan Pembersih Lensa",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 49000,
+      "deskripsi": "Cairan pembersih lensa 30 ml, aman untuk lapisan lensa. Dari look \"Kantor Lavender\".",
+      "gambar": "kacamata/produk/semprotan-lensa.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 9
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 12
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 9
+        }
+      ]
+    },
+    {
+      "id": "k-tali-mutiara",
+      "nama": "Tali Kacamata Mutiara",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 159000,
+      "deskripsi": "Tali kacamata manik mutiara dengan kait emas. Dari look \"Kantor Lavender\".",
+      "gambar": "kacamata/produk/tali-mutiara.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 0
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 5
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 4
+        }
+      ]
+    },
+    {
+      "id": "k-bingkai-persegi-gelap",
+      "nama": "Bingkai Persegi Gelap",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 469000,
+      "deskripsi": "Bingkai persegi hitam dop dengan lensa gelap. Dari look \"Shift Malam\".",
+      "gambar": "kacamata/produk/bingkai-persegi-gelap.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 4
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 7
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "k-lensa-gradasi",
+      "nama": "Upgrade Lensa Gradasi",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 219000,
+      "deskripsi": "Lensa gradasi abu, gelap di atas dan terang di bawah. Dari look \"Shift Malam\".",
+      "gambar": "kacamata/produk/lensa-gradasi.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 5
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 7
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 5
+        }
+      ]
+    },
+    {
+      "id": "k-kotak-keras",
+      "nama": "Kotak Kacamata Keras",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 119000,
+      "deskripsi": "Kotak cangkang keras abu tua, dalamnya berlapis beludru. Dari look \"Shift Malam\".",
+      "gambar": "kacamata/produk/kotak-keras.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 6
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 9
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "k-bingkai-bulat-bening",
+      "nama": "Bingkai Bulat Bening",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 559000,
+      "deskripsi": "Bingkai bulat bening seperti kristal, ringan dipakai. Dari look \"Rajut Awan\".",
+      "gambar": "kacamata/produk/bingkai-bulat-bening.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 3
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 5
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 0
+        }
+      ]
+    },
+    {
+      "id": "k-lensa-bening",
+      "nama": "Upgrade Lensa Bening",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 159000,
+      "deskripsi": "Sepasang lensa bening standar, siap dipasang di bingkai. Dari look \"Rajut Awan\".",
+      "gambar": "kacamata/produk/lensa-bening.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 6
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 8
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 6
+        }
+      ]
+    },
+    {
+      "id": "k-paket-pembersih",
+      "nama": "Paket Pembersih Kacamata",
+      "kategori": "kacamata",
+      "rak": "kacamata",
+      "jenis": "Aksesori",
+      "harga": 79000,
+      "deskripsi": "Semprotan pembersih dan lap lila dalam satu paket. Dari look \"Rajut Awan\".",
+      "gambar": "kacamata/produk/paket-pembersih.webp",
+      "ukuran": [
+        {
+          "ukuran": "Sempit",
+          "stok": 7
+        },
+        {
+          "ukuran": "Sedang",
+          "stok": 10
+        },
+        {
+          "ukuran": "Lebar",
+          "stok": 7
+        }
+      ]
+    }
+  ],
+  "look": [
+    {
+      "jenis": "hero",
+      "urutan": 1,
+      "nama": "Lagi di Luar",
+      "foto": "hero/model-01.webp",
+      "produk": [
+        "look1-1",
+        "look1-2",
+        "look1-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 2,
+      "nama": "Sinyal Lemah",
+      "foto": "hero/model-02.webp",
+      "produk": [
+        "look2-1",
+        "look2-2",
+        "look2-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 3,
+      "nama": "Jalan Santai",
+      "foto": "hero/model-03.webp",
+      "produk": [
+        "look3-1",
+        "look3-2",
+        "look3-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 4,
+      "nama": "Lowbat",
+      "foto": "hero/model-04.webp",
+      "produk": [
+        "look4-1",
+        "look4-2",
+        "look4-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 5,
+      "nama": "Belum Dibalas",
+      "foto": "hero/model-05.webp",
+      "produk": [
+        "look5-1",
+        "look5-2",
+        "look5-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 6,
+      "nama": "Analog",
+      "foto": "hero/model-06.webp",
+      "produk": [
+        "look6-1",
+        "look6-2",
+        "look6-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 7,
+      "nama": "Putar Ulang",
+      "foto": "hero/model-07.webp",
+      "produk": [
+        "look7-1",
+        "look7-2",
+        "look7-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 8,
+      "nama": "Lagi Cuti",
+      "foto": "hero/model-08.webp",
+      "produk": [
+        "look8-1",
+        "look8-2",
+        "look8-3"
+      ]
+    },
+    {
+      "jenis": "hero",
+      "urutan": 9,
+      "nama": "Peta Kertas",
+      "foto": "hero/model-09.webp",
+      "produk": [
+        "look9-1",
+        "look9-2",
+        "look9-3"
+      ]
+    },
+    {
+      "jenis": "pria",
+      "urutan": 1,
+      "nama": "Jalan Kota",
+      "foto": "pria/foto-look-1.webp",
+      "produk": [
+        "p-sneakers-krem",
+        "p-kaus-hitam-reign",
+        "p-sweatshirt-krem"
+      ]
+    },
+    {
+      "jenis": "pria",
+      "urutan": 2,
+      "nama": "Malam Galeri",
+      "foto": "pria/foto-look-2.webp",
+      "produk": [
+        "p-sneakers-kulit-putih",
+        "p-hoodie-hitam-bintang",
+        "p-kaus-hitam-reign"
+      ]
+    },
+    {
+      "jenis": "pria",
+      "urutan": 3,
+      "nama": "Akhir Pekan",
+      "foto": "pria/foto-look-3.webp",
+      "produk": [
+        "p-hoodie-hijau-varsity",
+        "p-sneakers-kulit-putih",
+        "p-kaus-hitam-reign"
+      ]
+    },
+    {
+      "jenis": "pria",
+      "urutan": 4,
+      "nama": "Hari Studio",
+      "foto": "pria/foto-look-4.webp",
+      "produk": [
+        "p-hoodie-hitam-bintang",
+        "p-sneakers-krem",
+        "p-kaus-hitam-reign"
+      ]
+    },
+    {
+      "jenis": "pria",
+      "urutan": 5,
+      "nama": "Kopi Sore",
+      "foto": "pria/foto-look-5.webp",
+      "produk": [
+        "p-sweatshirt-krem",
+        "p-sneakers-kulit-putih",
+        "p-kaus-hitam-reign"
+      ]
+    },
+    {
+      "jenis": "pria",
+      "urutan": 6,
+      "nama": "Abu Santai",
+      "foto": "pria/foto-look-6.webp",
+      "produk": [
+        "p-hoodie-abu-grafis",
+        "p-sneakers-hitam",
+        "p-kaus-hitam-reign"
+      ]
+    }
+  ]
+}

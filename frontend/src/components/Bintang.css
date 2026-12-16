@@ -1,0 +1,13 @@
+/* Bintang rating: lapisan kosong (garis) di bawah, lapisan isi (mocha) dipotong sesuai nilai */
+.bintang-baris { display: inline-flex; gap: 2px; line-height: 0; vertical-align: middle; }
+.bintang-baris__satu { position: relative; display: block; width: var(--ukuran, 16px); height: var(--ukuran, 16px); flex: none; }
+.bintang-baris svg { display: block; width: var(--ukuran, 16px); height: var(--ukuran, 16px); }
+.bintang-baris__isi { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.bintang-baris__kosong path { fill: none; stroke: var(--warna-mocha); stroke-width: 1.4; stroke-linejoin: round; opacity: .35; }
+.bintang-baris__isi path { fill: var(--warna-mocha); stroke: var(--warna-mocha); stroke-width: 1.4; stroke-linejoin: round; }
+
+/* Rating kecil di kartu: bintang pink + angka */
+.rating-kecil { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1; color: var(--teks-redup); font-variant-numeric: tabular-nums; }
+.rating-kecil svg { width: 12px; height: 12px; flex: none; }
+.rating-kecil path { fill: var(--warna-pink); stroke: var(--warna-pink); stroke-width: 1.2; stroke-linejoin: round; }
+.rating-kecil b { color: var(--teks); font-weight: 600; }

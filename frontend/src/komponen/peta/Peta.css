@@ -1,0 +1,9 @@
+.peta { display: grid; gap: 10px; }
+.peta__kanvas { height: 280px; border-radius: 16px; overflow: hidden; border: 1px solid rgb(71 67 41 / .18); background: #e9dfd3; z-index: 0; }
+.peta__kanvas--pilih { height: 320px; cursor: crosshair; }
+.peta__status { margin: 0; font-size: .9rem; opacity: .75; }
+.peta__aksi { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.peta__info { font-size: .85rem; opacity: .8; }
+.peta__penanda span { display: block; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; background: var(--pink, #fc75b4); border: 3px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .35); transform: rotate(-45deg); }
+.leaflet-container { font-family: inherit; }
+@media (max-width: 640px) { .peta__kanvas { height: 240px; } }

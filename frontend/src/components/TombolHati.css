@@ -1,0 +1,15 @@
+/* Tombol hati: lingkaran pasir terang, hati garis; aktif = hati pink penuh */
+.tombol-hati {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--kartu); border: 1px dashed var(--teks); color: var(--teks);
+  transition: transform .2s, border-color .2s, background-color .2s;
+}
+.tombol-hati svg { width: 18px; height: 18px; fill: none; stroke: currentColor; transition: fill .2s, stroke .2s; }
+.tombol-hati:hover { border-style: solid; transform: scale(1.06); }
+.tombol-hati.is-aktif { border-style: solid; border-color: var(--aksen); }
+.tombol-hati.is-aktif svg { fill: var(--aksen); stroke: var(--aksen); animation: hati-detak .45s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes hati-detak { 40% { transform: scale(1.35); } }
+.tombol-hati.is-besar { width: 46px; height: 46px; }
+.tombol-hati.is-besar svg { width: 22px; height: 22px; }
+.tombol-hati:focus-visible { outline: 2px dashed var(--aksen); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tombol-hati.is-aktif svg { animation: none; } }

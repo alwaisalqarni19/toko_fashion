@@ -1,0 +1,77 @@
+/* Kotak & lencana status pembayaran online (toko) */
+.kotak-bayar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--kartu);
+  border: 1px dashed var(--teks);
+  text-align: left;
+}
+.kotak-bayar--menunggu {
+  border-left: 4px solid var(--warna-pink);
+  border-style: solid;
+  border-color: var(--warna-garis);
+  border-left-color: var(--warna-pink);
+}
+.kotak-bayar--lunas {
+  border-style: solid;
+  border-color: var(--teks);
+}
+.kotak-bayar__judul {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.kotak-bayar__teks {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--teks-redup);
+}
+.kotak-bayar .tombol-pink {
+  flex: none;
+}
+
+.lencana-bayar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lencana-bayar::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.lencana-bayar--menunggu {
+  background: rgb(252 117 180 / 0.2);
+  color: #8c2456;
+}
+.lencana-bayar--lunas {
+  background: var(--teks);
+  color: var(--teks-di-gelap);
+}
+.lencana-bayar--gagal,
+.lencana-bayar--kedaluwarsa {
+  background: rgb(71 67 41 / 0.12);
+  color: var(--teks);
+}
+
+@media (max-width: 560px) {
+  .kotak-bayar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.kotak-bayar__aksi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

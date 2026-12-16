@@ -1,0 +1,9 @@
+/* Kotak OTP: satu digit per kotak, mengikuti gaya isian form (garis putus-putus, fokus pink) */
+.otp { display: flex; justify-content: center; gap: clamp(6px, 2vw, 10px); }
+.otp__kotak { width: clamp(40px, 12vw, 52px); height: clamp(52px, 15vw, 64px); box-sizing: border-box; padding: 0; text-align: center; font-family: var(--font-judul); font-size: clamp(26px, 7vw, 34px); line-height: 1; color: var(--teks); background: var(--latar); border: 1px dashed var(--teks); border-radius: 12px; caret-color: var(--aksen); font-variant-numeric: tabular-nums; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.otp__kotak:focus { outline: none; border-style: solid; box-shadow: 0 0 0 3px rgb(252 117 180 / .3); }
+.otp__kotak--isi { border-style: solid; }
+.otp__kotak:disabled { opacity: .5; }
+.otp--salah .otp__kotak { border-color: #b0306c; border-style: solid; animation: otp-goyang .35s; }
+@keyframes otp-goyang { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .otp--salah .otp__kotak { animation: none; } }

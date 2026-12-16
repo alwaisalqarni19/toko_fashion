@@ -1,0 +1,65 @@
+/* Panel pencarian seluruh toko: kartu pasir terang di bawah navbar, latar gelap transparan */
+.cari { position: fixed; inset: var(--tinggi-navbar) 0 0 0; z-index: 99; display: flex; justify-content: center; padding: 16px var(--tepi); }
+.cari__latar { position: absolute; inset: 0; background: rgb(71 67 41 / .35); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: cari-pudar .25s ease; cursor: default; }
+@keyframes cari-pudar { from { opacity: 0; } }
+
+.cari__panel {
+  position: relative; width: min(720px, 100%); max-height: calc(100svh - var(--tinggi-navbar) - 32px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--kartu); color: var(--teks); border-radius: 20px;
+  box-shadow: 0 24px 60px rgb(71 67 41 / .25);
+  animation: cari-turun .35s cubic-bezier(.16, 1, .3, 1);
+  align-self: flex-start;
+}
+@keyframes cari-turun { from { opacity: 0; transform: translateY(-12px); } }
+
+/* Kotak input */
+.cari__kotak { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px dashed var(--warna-garis); }
+.cari__kotak > svg { width: 22px; height: 22px; flex: none; color: var(--teks-redup); }
+.cari__kotak input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 18px; color: var(--teks); outline: none; }
+.cari__kotak input::placeholder { color: var(--teks-redup); }
+.cari__kotak input::-webkit-search-cancel-button { display: none; }
+.cari__tutup { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--teks-redup); }
+.cari__tutup:hover { color: var(--aksen); }
+.cari__tutup kbd { padding: 2px 6px; border: 1px solid var(--warna-garis); border-radius: 6px; font: inherit; font-size: 11px; }
+
+/* Saran kata */
+.cari__saran { padding: 18px; }
+.cari__saran p { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--teks-redup); }
+.cari__saran div { display: flex; flex-wrap: wrap; gap: 8px; }
+.cari__saran button { min-height: 36px; padding: 0 16px; border: 1px dashed var(--teks); border-radius: 999px; font-size: 13px; transition: background-color .2s, color .2s; }
+.cari__saran button:hover { background: var(--teks); color: var(--teks-di-gelap); border-style: solid; }
+
+/* Hasil */
+.cari__jumlah { margin: 0; padding: 12px 18px 4px; font-size: 12px; color: var(--teks-redup); }
+.cari__hasil { list-style: none; margin: 0; padding: 4px 8px; overflow-y: auto; overscroll-behavior: contain; }
+.cari__hasil a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 12px; transition: background-color .15s; }
+.cari__hasil a.is-pilih { background: var(--latar); }
+.cari__foto { width: 52px; height: 60px; display: grid; place-items: center; border-radius: 10px; background: var(--latar); overflow: hidden; }
+.cari__foto img { max-width: 88%; max-height: 88%; object-fit: contain; mix-blend-mode: multiply; }
+.cari__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cari__nama { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cari__nama mark { background: none; color: var(--aksen); }
+.cari__kategori { font-size: 12px; color: var(--teks-redup); }
+.cari__harga { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cari__semua { margin: 4px 8px 10px; padding: 12px 10px; border-top: 1px dashed var(--warna-garis); font-size: 13px; font-weight: 600; text-align: left; }
+.cari__semua:hover { color: var(--aksen); }
+
+/* Tidak ada hasil */
+.cari__kosong { padding: 26px 18px 30px; text-align: center; }
+.cari__kosong p { margin: 0; color: var(--teks-redup); line-height: 1.5; }
+.cari__kosong .cari__kosong-judul { margin-bottom: 6px; font-family: var(--font-judul); font-size: 32px; color: var(--teks); }
+
+@media (max-width: 599px) {
+  .cari { padding: 0; }
+  .cari__panel { border-radius: 0 0 18px 18px; max-height: calc(100svh - var(--tinggi-navbar)); }
+  .cari__tutup kbd { display: none; }
+  /* Foto di kiri setinggi dua baris; harga turun ke bawah nama & kategori */
+  .cari__hasil a { grid-template-columns: 44px minmax(0, 1fr); row-gap: 2px; }
+  .cari__foto { width: 44px; height: 52px; grid-row: 1 / 3; }
+  .cari__info { align-self: end; }
+  .cari__harga { grid-column: 2; align-self: start; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cari__latar, .cari__panel { animation: none; }
+}

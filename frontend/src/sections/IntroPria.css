@@ -1,0 +1,355 @@
+/*
+  IntroPria.css — port CSS referensi/3 ("Try the Look — Runway").
+  Hanya mode yang dipakai aslinya: cincin 3D (desktop) dan barisan "classic" (HP),
+  panel daftar, popup "lihat look", dan lembar ukuran di HP.
+  Warna & font diganti ke tema; tombol utama pink seperti Hero dan Wanita.
+  Semua aturan diawali .pria supaya tidak bentrok.
+*/
+
+.pria, .pria-sheet {
+  --rw-stage: var(--latar);
+  --rw-panel: var(--kartu);
+  --rw-text: var(--teks);
+  --rw-muted: var(--teks-redup);
+  --rw-accent: var(--teks);
+  --rw-on-accent: var(--teks-di-gelap);
+  --rw-line: var(--warna-garis);
+  --rw-ease: cubic-bezier(.16, 1, .3, 1);
+  --rw-ease-silk: cubic-bezier(.65, 0, .35, 1);
+  --rw-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --rw-ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --rw-thumb: 92px;
+  --rw-pad: 32px;
+  --rw-speed: 5s;
+}
+
+.pria {
+  position: relative;
+  display: block;
+  color: var(--rw-text);
+  background: var(--rw-panel);
+  -webkit-font-smoothing: antialiased;
+  scroll-margin-top: var(--tinggi-navbar);
+}
+.pria .rw__sr, .pria-sheet .rw__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+/* ---------- Bingkai & grid ---------- */
+.pria .rw__sticky { height: var(--rw-frame-h, calc(100svh - var(--tinggi-navbar))); display: flex; flex-direction: column; }
+.pria .rw__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: minmax(0, 1fr); width: 100%; }
+.pria .rw__left { position: relative; display: flex; flex-direction: column; background: var(--rw-stage); overflow: hidden; min-height: 0; }
+.pria .rw__panel { position: relative; background: var(--rw-panel); border-left: 1px solid var(--rw-line); }
+.pria .rw__panel-inner { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* ---------- Kepala (judul gaya Hero) ---------- */
+.pria .rw__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 40px 56px 0; z-index: 5; position: relative; transition: opacity .7s var(--rw-ease) .2s; }
+.pria .rw__intro { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+.pria .rw__title { position: relative; margin: 0; font-family: var(--font-judul); font-weight: 400; font-size: 64px; line-height: .9; letter-spacing: .01em; color: var(--rw-text); }
+.pria .rw__title-script { display: inline-block; margin-left: .25em; font-family: var(--font-script); font-size: .42em; color: var(--aksen); transform: rotate(-6deg) translateY(-.2em); }
+.pria .rw__sub { margin: 0; font-size: 13px; line-height: 1.55; color: var(--rw-muted); max-width: 46ch; }
+
+/* Animasi muncul saat section terlihat */
+.pria.rw--js .rw__title, .pria.rw--js .rw__sub, .pria.rw--js .rw__panel-head { opacity: 0; transform: translateY(22px); filter: blur(8px); }
+.pria.rw--js .rw__title { letter-spacing: .06em; }
+.pria.rw--js .rw__stage, .pria.rw--js .rw__controls, .pria.rw--js .rw__panel { opacity: 0; }
+.pria.rw--js.is-revealed .rw__title, .pria.rw--js.is-revealed .rw__sub, .pria.rw--js.is-revealed .rw__panel-head { opacity: 1; transform: none; filter: none; transition: opacity 1.1s var(--rw-ease), transform 1.4s var(--rw-ease), filter 1.1s var(--rw-ease), letter-spacing 1.8s var(--rw-ease); }
+.pria.rw--js.is-revealed .rw__title { letter-spacing: .01em; transition-delay: .12s; }
+.pria.rw--js.is-revealed .rw__sub { transition-delay: .26s; }
+.pria.rw--js.is-revealed .rw__panel-head { transition-delay: .34s; }
+.pria.rw--js.is-revealed .rw__stage { opacity: 1; transition: opacity 1.6s var(--rw-ease) .1s; }
+.pria.rw--js.is-revealed .rw__panel { opacity: 1; transition: opacity 1.2s var(--rw-ease) .25s; }
+.pria.rw--js.is-revealed .rw__controls { opacity: 1; transition: opacity 1.2s var(--rw-ease) .55s; }
+
+/* ---------- Panggung ---------- */
+.pria .rw__stage { position: relative; flex: 1 1 auto; min-height: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; z-index: 0; }
+.pria.is-dragging .rw__stage { cursor: grabbing; }
+.pria .rw__stage:focus-visible { box-shadow: inset 0 0 0 2px var(--rw-accent); }
+.pria .rw__actors { position: absolute; inset: 0; transition: opacity .7s var(--rw-ease) .2s; }
+
+.pria .rw__model { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; will-change: transform, opacity; opacity: 0; }
+.pria .rw__figure { position: relative; height: var(--rw-model-h, 560px); aspect-ratio: .5625; }
+/* Foto digeser turun sebesar ruang kosong di bawah kaki, supaya telapak pas di lantai */
+.pria .rw__art { position: absolute; inset: 0; transform: translateY(calc(var(--rw-foot, 0) * 100%)); }
+.pria .rw__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; -webkit-user-drag: none; }
+.pria .rw__hit { position: absolute; inset: 0; z-index: 1; border-radius: 24px; cursor: pointer; }
+.pria .rw__hit:focus-visible { outline: 2px solid var(--rw-accent); outline-offset: 6px; }
+.pria .rw__shadow { position: absolute; left: 50%; bottom: 0; width: 150%; height: 9%; min-height: 14px; max-height: 46px; transform: translate(-50%, 50%); filter: blur(2px); background: radial-gradient(closest-side, rgb(71 67 41 / .30), rgb(71 67 41 / .14) 45%, rgb(71 67 41 / .04) 75%, rgb(71 67 41 / 0)); }
+
+/* Sapuan cahaya saat ganti look */
+.pria .rw__sweep { position: absolute; inset: 0; z-index: 1550; overflow: hidden; pointer-events: none; mix-blend-mode: soft-light; }
+.pria .rw__sweep::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 42%; opacity: 0; transform: translateX(-130%) skewX(-12deg); background: linear-gradient(100deg, transparent, rgb(255 255 255 / .25) 42%, rgb(255 255 255 / .55) 50%, rgb(255 255 255 / .25) 58%, transparent); }
+.pria .rw__stage.is-sweep .rw__sweep::before { animation: pria-sweep 1.5s var(--rw-ease-silk); }
+@keyframes pria-sweep { 0% { opacity: 0; transform: translateX(-130%) skewX(-12deg); } 18% { opacity: 1; } 100% { opacity: 0; transform: translateX(330%) skewX(-12deg); } }
+
+/* Kursor khusus: Geser / Lihat */
+.pria.rw--cursor .rw__stage, .pria.rw--cursor .rw__stage * { cursor: none; }
+.pria .rw__cursor { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 1700; pointer-events: none; }
+.pria .rw__cursor-in { position: absolute; top: -42px; left: -42px; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; color: var(--rw-text); border: 1px dashed var(--rw-text); background: rgb(248 242 236 / .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transform: scale(.3); transition: transform .6s var(--rw-ease), opacity .35s, background-color .35s, border-color .35s, color .35s; }
+.pria .rw__cursor-label { grid-area: 1 / 1; font-size: 10px; letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; white-space: nowrap; transition: opacity .25s, letter-spacing .7s var(--rw-ease); }
+.pria .rw__cursor-view { opacity: 0; }
+.pria .rw__cursor.is-on .rw__cursor-in { opacity: 1; transform: scale(1); }
+.pria .rw__cursor.is-view .rw__cursor-drag { opacity: 0; }
+.pria .rw__cursor.is-view .rw__cursor-view { opacity: 1; }
+.pria .rw__cursor.is-link .rw__cursor-in { transform: scale(.2); background: var(--rw-accent); border-color: transparent; }
+.pria .rw__cursor.is-link .rw__cursor-label { opacity: 0; }
+.pria.is-dragging .rw__cursor-in { transform: scale(.74); background: var(--rw-accent); border-color: var(--rw-accent); border-style: solid; color: var(--rw-on-accent); }
+.pria.is-dragging .rw__cursor-drag { opacity: 1; letter-spacing: .42em; }
+.pria.is-dragging .rw__cursor-view { opacity: 0; }
+.pria.rw--zoom .rw__cursor-in { opacity: 0; }
+
+/* Garis progres (HP) */
+.pria .rw__walk { display: none; }
+
+/* ---------- Kontrol bawah ---------- */
+.pria .rw__controls { display: flex; align-items: center; gap: 20px; padding: 6px 44px 30px; z-index: 5; position: relative; }
+.pria .rw__icon { position: relative; width: 44px; height: 44px; display: grid; place-items: center; color: var(--rw-text); flex: none; }
+.pria .rw__icon::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 1px dashed currentColor; opacity: 0; transform: scale(.55); transition: transform .7s var(--rw-ease), opacity .4s; }
+.pria .rw__icon:hover::before { opacity: .5; transform: scale(1); }
+.pria .rw__icon svg { transition: transform .5s cubic-bezier(.2, 1.6, .4, 1); }
+.pria .rw__icon[data-rw-prev]:hover svg { transform: translateX(-4px); }
+.pria .rw__icon[data-rw-next]:hover svg { transform: translateX(4px); }
+.pria .rw__icon:active svg { transform: scale(.88); }
+.pria .rw__auto .i-pause { display: none; }
+.pria .rw__auto.is-playing .i-pause { display: block; }
+.pria .rw__auto.is-playing .i-play { display: none; }
+
+.pria .rw__ticks { flex: 1; display: flex; gap: 6px; min-width: 0; }
+.pria .rw__tick { flex: 0 1 44px; min-width: 14px; height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 9px; color: var(--rw-muted); text-align: left; transition: flex-basis .8s cubic-bezier(.2, 1.25, .3, 1), color .3s; }
+.pria .rw__tick[aria-current="true"] { flex: 0 0 190px; color: var(--rw-text); }
+.pria .rw__tick:hover { color: var(--rw-text); }
+.pria .rw__tick-bar { position: relative; display: block; width: 100%; height: 2px; overflow: hidden; background: var(--rw-line); transition: transform .5s var(--rw-ease); }
+.pria .rw__tick:hover .rw__tick-bar { transform: scaleY(1.5); }
+.pria .rw__tick-bar::after { content: ""; position: absolute; inset: 0; background: var(--rw-text); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--rw-ease), opacity .4s, background-color .4s; }
+.pria .rw__tick.is-past .rw__tick-bar::after { transform: scaleX(1); opacity: .35; }
+.pria .rw__tick[aria-current="true"] .rw__tick-bar::after { transform: scaleX(1); background: var(--aksen); opacity: 1; }
+.pria.is-playing .rw__tick[aria-current="true"] .rw__tick-bar::after { transform: scaleX(0); transition: none; }
+.pria.is-playing .rw__tick.is-run .rw__tick-bar::after { animation: pria-fill var(--rw-speed) linear forwards; }
+@keyframes pria-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pria .rw__tick-label { font-size: 10px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.pria .rw__tick-name { display: none; }
+.pria .rw__tick[aria-current="true"] .rw__tick-name { display: inline; animation: pria-name-in 1.1s var(--rw-ease) .1s backwards; }
+@keyframes pria-name-in { from { opacity: 0; letter-spacing: .34em; } }
+
+/* ---------- Panel "Isi look ini" ---------- */
+.pria .rw__panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 40px var(--rw-pad) 18px; }
+.pria .rw__panel-title { margin: 0; font-family: var(--font-judul); font-weight: 400; font-size: 28px; line-height: 1; letter-spacing: .01em; }
+.pria .rw__label { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--rw-muted); white-space: nowrap; }
+.pria .rw__label.is-swap { animation: pria-fade .8s var(--rw-ease); }
+@keyframes pria-fade { from { opacity: 0; transform: translateY(6px); } }
+
+.pria .rw__look-panel { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.pria .rw__look-panel[hidden] { display: none; }
+.pria .rw__mhead { display: none; }
+.pria .rw__items { list-style: none; margin: 0; padding: 6px var(--rw-pad) 20px; display: flex; flex-direction: column; overflow-y: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; scrollbar-width: thin; }
+
+.pria .rw__item { position: relative; display: grid; grid-template-columns: var(--rw-thumb) minmax(0, 1fr) 44px; column-gap: 18px; align-items: center; padding: 18px 0; border-top: 1px dashed var(--rw-line); }
+.pria .rw__item:last-child { border-bottom: 1px dashed var(--rw-line); }
+.pria .rw__item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rw-accent); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--rw-ease); }
+.pria .rw__item.is-hot::after { transform: scaleX(1); }
+@media (hover: hover) { .pria .rw__item:hover::after { transform: scaleX(1); } }
+
+.pria .rw__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--latar); }
+/* Foto sepatu berlatar putih: multiply supaya menyatu dengan warna pasir */
+.pria .rw__media img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform 1.4s var(--rw-ease); }
+@media (hover: hover) { .pria .rw__item:hover .rw__media img { transform: scale(1.07); } }
+.pria .rw__num { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgb(248 242 236 / .9); color: var(--rw-text); font-size: 10px; font-weight: 600; transition: background-color .3s, color .3s, transform .45s cubic-bezier(.2, 1.6, .4, 1); }
+.pria .rw__item.is-hot .rw__num { background: var(--aksen); color: var(--teks-di-aksen); transform: scale(1.12); }
+@media (hover: hover) { .pria .rw__item:hover .rw__num { background: var(--aksen); color: var(--teks-di-aksen); transform: scale(1.12); } }
+
+/* Label "Baru" yang tergantung dan berayun */
+.pria .rw__tag { position: absolute; top: 11px; left: 8px; z-index: 2; display: flex; flex-direction: column; transform-origin: 10px 0; pointer-events: none; }
+.pria .rw__tag::before { content: ""; width: 1px; height: 11px; margin-left: 10px; background: var(--rw-muted); }
+.pria .rw__tag-text { background: var(--aksen); color: var(--teks-di-aksen); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 4px 6px; border-radius: 2px; }
+@media (hover: hover) { .pria .rw__item:hover .rw__tag { animation: pria-swing 1.4s cubic-bezier(.3, .7, .4, 1); } }
+@keyframes pria-swing { 0% { transform: rotate(-16deg); } 25% { transform: rotate(11deg); } 45% { transform: rotate(-7deg); } 65% { transform: rotate(4deg); } 82% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+
+.pria .rw__info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pria .rw__type { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--rw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pria .rw__name { font-size: 13px; font-weight: 500; line-height: 1.3; align-self: flex-start; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .7s var(--rw-ease); }
+.pria .rw__item:hover .rw__name { background-size: 100% 1px; }
+.pria .rw__price { font-size: 12px; display: flex; gap: 8px; font-variant-numeric: tabular-nums; }
+
+/* Tombol + (berubah jadi ×, spinner, centang) */
+.pria .rw__add { position: relative; width: 44px; height: 44px; display: grid; place-items: center; align-self: end; color: var(--rw-text); }
+.pria .rw__add svg { grid-area: 1 / 1; transition: transform .55s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; }
+.pria .rw__add .i-check, .pria .rw__add .i-spin { opacity: 0; }
+.pria .rw__add::before { content: ""; position: absolute; inset: 4px; border-radius: 20px; border: 1px dashed currentColor; opacity: 0; transform: scale(.55); transition: transform .7s var(--rw-ease), opacity .4s; }
+.pria .rw__add:hover::before, .pria .rw__item.is-picking .rw__add::before { opacity: .5; transform: scale(1); }
+.pria .rw__item.is-picking .rw__add .i-plus { transform: rotate(45deg); }
+.pria .rw__item.is-loading .rw__add .i-plus { opacity: 0; }
+.pria .rw__item.is-loading .rw__add .i-spin { opacity: 1; animation: pria-spin .8s linear infinite; }
+@keyframes pria-spin { to { transform: rotate(360deg); } }
+.pria .rw__item.is-loading .rw__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .5) 50%, transparent 70%); animation: pria-shimmer 1.1s infinite; }
+@keyframes pria-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.pria .rw__item.is-added .rw__add { cursor: default; }
+.pria .rw__item.is-added .rw__add .i-plus { opacity: 0; }
+.pria .rw__item.is-added .rw__add .i-check { opacity: 1; color: var(--rw-accent); animation: pria-pop .6s cubic-bezier(.2, 1.6, .4, 1); }
+.pria .rw__item.is-added .rw__add .i-check path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: pria-draw .7s var(--rw-ease) .1s forwards; }
+.pria .rw__item.is-added .rw__add::before { opacity: 0; }
+.pria .rw__item.is-added .rw__add::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid var(--aksen); animation: pria-burst 1s var(--rw-ease) forwards; }
+@keyframes pria-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes pria-draw { to { stroke-dashoffset: 0; } }
+@keyframes pria-burst { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+
+/* Pemilih ukuran (desktop: di dalam baris) */
+.pria .rw__picker, .pria-sheet .rw__picker { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; padding-top: 16px; animation: pria-drop .7s var(--rw-ease); }
+.pria .rw__picker[hidden], .pria-sheet .rw__picker[hidden] { display: none; }
+@keyframes pria-drop { from { opacity: 0; transform: translateY(-8px); } }
+.pria .rw__picker-head { display: none; }
+.rw__opt { border: 0; padding: 0; margin: 0; animation: pria-rise .8s var(--rw-ease); }
+@keyframes pria-rise { from { opacity: 0; transform: translateY(14px); } }
+.rw__opt-name { font-size: 11px; color: var(--rw-text); margin-bottom: 8px; padding: 0; }
+.rw__opt-values { display: flex; flex-wrap: wrap; gap: 8px; }
+.rw__pill { position: relative; }
+.rw__pill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.rw__pill-label { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px; padding: 0 14px; border-radius: 30px; border: 1px dashed var(--rw-text); background: var(--rw-panel); color: var(--rw-text); font-size: 11px; transition: background-color .3s, color .3s, border-color .3s, transform .45s var(--rw-ease-spring); }
+.rw__pill input:checked + .rw__pill-label { background: var(--rw-text); color: var(--rw-on-accent); border-style: solid; }
+.rw__pill:active .rw__pill-label { transform: scale(.94); }
+.rw__pill input:focus-visible + .rw__pill-label { outline: 2px solid var(--aksen); outline-offset: 2px; }
+.rw__confirm { position: relative; overflow: hidden; min-height: 46px; background: var(--rw-text); color: var(--rw-on-accent); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; transition: transform .4s cubic-bezier(.2, 1.5, .4, 1); animation: pria-rise .8s var(--rw-ease) .16s backwards; }
+.rw__confirm::before, .pria .rw__cta::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .26) 50%, transparent); transform: translateX(-140%) skewX(-18deg); }
+.rw__confirm:hover { transform: translateY(-1px); }
+.rw__confirm:hover::before, .pria .rw__cta:hover::before { transform: translateX(260%) skewX(-18deg); transition: transform 1.1s var(--rw-ease); }
+
+/* ---------- Bundle & tombol "Ambil satu look" ---------- */
+.pria .rw__bundle { display: flex; flex-direction: column; gap: 16px; padding: 20px var(--rw-pad) 30px; background: var(--rw-panel); border-top: 1px dashed var(--rw-line); }
+.pria .rw__msg { margin: 0; font-size: 11px; line-height: 1.45; color: var(--rw-accent); animation: pria-rise .6s var(--rw-ease); }
+.pria .rw__msg[hidden] { display: none; }
+.pria .rw__bundle-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.pria .rw__bundle-copy { display: flex; flex-direction: column; gap: 3px; }
+.pria .rw__bundle-title { font-size: 13px; font-weight: 500; }
+.pria .rw__bundle-note { font-size: 11px; color: var(--rw-muted); }
+.pria .rw__bundle-price { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.pria .rw__bundle-price s { font-size: 11px; color: var(--rw-muted); }
+.pria .rw__bundle-price strong { font-family: var(--font-judul); font-weight: 400; font-size: 26px; letter-spacing: .01em; }
+.pria .rw__cta { position: relative; overflow: hidden; min-height: 56px; width: 100%; border-radius: 999px; background: var(--aksen); color: var(--teks-di-aksen); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 12px; transition: transform .6s var(--rw-ease), background-color .45s, color .45s, box-shadow .6s var(--rw-ease); }
+.pria .rw__cta:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -22px rgb(71 67 41 / .8); }
+.pria .rw__cta:active { transform: scale(.985); }
+.pria .rw__cta svg { transition: transform .5s cubic-bezier(.2, 1.6, .4, 1); }
+.pria .rw__cta:hover .i-arrow { transform: translateX(4px); }
+.pria .rw__cta .i-spin, .pria .rw__cta-m, .pria .rw__cta-done { display: none; }
+.pria .rw__cta.is-loading .i-arrow { display: none; }
+.pria .rw__cta.is-loading .i-spin { display: block; animation: pria-spin .8s linear infinite; }
+.pria .rw__look-panel.is-complete .rw__cta { background: var(--rw-accent); color: var(--rw-on-accent); animation: pria-glow 1.8s var(--rw-ease); }
+.pria .rw__look-panel.is-complete .rw__cta-add, .pria .rw__look-panel.is-complete .rw__cta-m, .pria .rw__look-panel.is-complete .i-arrow { display: none; }
+.pria .rw__look-panel.is-complete .rw__cta-done { display: inline; animation: pria-rise .7s var(--rw-ease); }
+@keyframes pria-glow { from { box-shadow: 0 0 0 0 rgb(252 117 180 / .55); } to { box-shadow: 0 0 0 16px rgb(252 117 180 / 0); } }
+
+/* Baris muncul bertahap tiap ganti look */
+.pria .rw__look-panel.is-in .rw__item { animation: pria-item-in 1.1s var(--rw-ease) backwards; animation-delay: calc(var(--i) * 85ms + 140ms); }
+.pria .rw__look-panel.is-in .rw__media { animation: pria-curtain 1.2s var(--rw-ease) backwards; animation-delay: calc(var(--i) * 85ms + 200ms); }
+.pria .rw__look-panel.is-in .rw__media img { animation: pria-media-in 1.8s var(--rw-ease) backwards; animation-delay: calc(var(--i) * 85ms + 200ms); }
+.pria .rw__look-panel.is-in .rw__bundle-row { animation: pria-rise 1s var(--rw-ease) .38s backwards; }
+.pria .rw__look-panel.is-in .rw__cta { animation: pria-rise 1s var(--rw-ease) .46s backwards; }
+@keyframes pria-item-in { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } }
+@keyframes pria-curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes pria-media-in { from { transform: scale(1.22); filter: saturate(.4) brightness(1.08); } }
+
+/* ---------- Popup "lihat look" ---------- */
+.pria .rw__lb { position: absolute; inset: 0; z-index: 40; visibility: hidden; pointer-events: none; transition: visibility 0s linear .95s; }
+.pria .rw__lb::before { content: ""; position: absolute; inset: 0; background: var(--rw-stage); opacity: 0; transition: opacity .6s var(--rw-ease) .15s; }
+.pria.rw--zoom .rw__lb { visibility: visible; pointer-events: auto; transition: none; }
+.pria.rw--zoom .rw__lb::before { opacity: 1; transition: opacity .45s; }
+.pria.rw--zoom .rw__actors, .pria.rw--zoom .rw__head, .pria.rw--zoom .rw__walk { opacity: 0; pointer-events: none; transition: opacity .35s; }
+.pria .rw__lb-stage { position: absolute; inset: 88px 48px 48px; display: flex; align-items: flex-end; justify-content: center; cursor: zoom-out; }
+.pria .rw__lb-model { position: relative; flex: 0 0 auto; cursor: default; transition: transform .95s var(--rw-ease); }
+.pria .rw__lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 32px 32px 0 56px; opacity: 0; transform: translateY(-10px); transition: opacity .35s, transform .4s; }
+.pria.rw--zoom .rw__lb-top { opacity: 1; transform: none; transition: opacity .8s var(--rw-ease) .35s, transform 1s var(--rw-ease) .35s; }
+.pria .rw__lb-cap { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pria .rw__lb-kicker { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--rw-muted); font-variant-numeric: tabular-nums; }
+.pria .rw__lb-name { font-family: var(--font-script); font-size: 30px; line-height: 1.1; color: var(--aksen); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pria .rw__lb-close { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px dashed var(--rw-text); background: rgb(248 242 236 / .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .6s var(--rw-ease); }
+.pria .rw__lb-close:hover { transform: rotate(90deg); border-style: solid; }
+.pria .rw__lb-hint { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--rw-muted); pointer-events: none; opacity: 0; }
+.pria.rw--zoom .rw__lb-hint { opacity: 1; transition: opacity 1s var(--rw-ease) 1.1s; }
+
+/* Titik belanja di popup */
+.pria .rw__pins { position: absolute; inset: 0; z-index: 2; }
+.pria .rw__pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; }
+.pria .rw__pin-dot { position: relative; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgb(248 242 236 / .86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--rw-text); font-size: 11px; font-weight: 600; line-height: 1; box-shadow: 0 4px 14px -4px rgb(71 67 41 / .35); transition: transform .5s cubic-bezier(.2, 1.6, .4, 1), background-color .25s, color .25s; animation: pria-pin-in .9s var(--rw-ease-spring) backwards; animation-delay: calc(var(--pi) * 110ms + .6s); }
+.pria .rw__pin-dot::before, .pria .rw__pin-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .8); animation: pria-ring 2.6s cubic-bezier(.2, .6, .3, 1) infinite; }
+.pria .rw__pin-dot::before { border-color: rgb(255 255 255 / .55); animation-delay: 1.3s; }
+@keyframes pria-ring { from { transform: scale(.8); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes pria-pin-in { from { transform: scale(0); opacity: 0; } }
+.pria .rw__pin:hover .rw__pin-dot, .pria .rw__pin.is-hot .rw__pin-dot { transform: scale(1.3); background: var(--aksen); color: var(--teks-di-aksen); box-shadow: 0 0 0 6px rgb(252 117 180 / .22), 0 8px 20px -6px rgb(71 67 41 / .45); }
+.pria .rw__pin:focus-visible .rw__pin-dot { box-shadow: 0 0 0 2px var(--kartu), 0 0 0 4px var(--rw-accent); }
+.pria .rw__pin::after { content: attr(data-tip); position: absolute; left: calc(100% - 6px); top: 50%; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: rgb(248 242 236 / .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--rw-text); font-size: 11px; font-weight: 500; letter-spacing: .04em; line-height: 1; box-shadow: 0 10px 26px -12px rgb(71 67 41 / .4); opacity: 0; transform-origin: left; transform: translate(-8px, -50%) scale(.96); transition: opacity .35s, transform .6s var(--rw-ease); pointer-events: none; }
+.pria .rw__pin.is-hot::after, .pria .rw__pin:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+@media (hover: hover) { .pria .rw__pin:hover::after { opacity: 1; transform: translate(0, -50%); } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1099px) and (min-width: 750px) {
+  .pria .rw__head { padding: 36px 32px 0; flex-direction: column; align-items: flex-start; }
+  .pria .rw__controls { padding: 6px 22px 26px; }
+  .pria .rw__tick[aria-current="true"] { flex-basis: 130px; }
+  .pria .rw__title { font-size: 54px; }
+}
+
+/* ---------- HP (<= 749px) ---------- */
+@media (max-width: 749px) {
+  .pria, .pria-sheet { --rw-thumb: 62px; --rw-pad: 20px; }
+  .pria .rw__grid { display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .pria .rw__left { flex: 1 1 auto; z-index: 1; padding-bottom: 20px; }
+  .pria .rw__head { flex-direction: column; align-items: stretch; gap: 18px; padding: 30px 20px 0; }
+  .pria .rw__intro { gap: 10px; }
+  .pria .rw__title { font-size: min(52px, 13vw); }
+  .pria .rw__controls { display: none; }
+  .pria .rw__walk { display: block; position: absolute; left: 50%; bottom: 8px; z-index: 1600; width: min(140px, 38%); height: 2px; transform: translateX(-50%); background: var(--rw-line); }
+  .pria .rw__walk-line { position: absolute; inset: 0; background: var(--aksen); transform-origin: left; transform: scaleX(var(--rw-progress, .167)); transition: transform 1.1s var(--rw-ease); }
+
+  .pria .rw__panel { z-index: 2; flex: 0 0 auto; margin-top: -20px; border-radius: 20px 20px 0 0; border-left: 0; overflow: visible; }
+  .pria .rw__panel-inner { position: static; }
+  .pria .rw__panel-head { display: none; }
+  .pria .rw__mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 20px 6px; }
+  .pria .rw__mhead-title { font-family: var(--font-judul); font-size: 24px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pria .rw__look-panel.is-in .rw__mhead { animation: pria-fade .8s var(--rw-ease); }
+
+  .pria .rw__items { flex-direction: row; flex: 0 0 auto; gap: 0; padding: 10px 20px 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pria .rw__items::-webkit-scrollbar { display: none; }
+  .pria .rw__item { flex: 0 0 calc(100% - 64px); scroll-snap-align: start; margin-right: 16px; padding: 6px 16px 6px 0; column-gap: 14px; border-top: 0; border-right: 1px dashed var(--rw-line); }
+  .pria .rw__item:last-child { margin-right: 0; border-bottom: 0; border-right: 0; }
+  .pria .rw__add { align-self: center; }
+  .pria .rw__tag { left: 6px; top: -1px; }
+  .pria .rw__look-panel.is-in .rw__item { animation: pria-card-in .9s var(--rw-ease) backwards; animation-delay: calc(var(--i) * 80ms + 100ms); }
+  .pria .rw__look-panel.is-in .rw__media, .pria .rw__look-panel.is-in .rw__media img { animation: none; }
+  @keyframes pria-card-in { from { opacity: 0; transform: translateY(10px); } }
+
+  .pria .rw__bundle { padding: 10px 20px calc(16px + env(safe-area-inset-bottom)); gap: 10px; border-top: 0; }
+  .pria .rw__bundle-row { display: none; }
+  .pria .rw__cta { min-height: 54px; }
+  .pria .rw__cta-add, .pria .rw__cta .i-arrow { display: none; }
+  .pria .rw__cta-m { display: inline; }
+  .pria .rw__look-panel.is-in .rw__cta { animation: pria-rise 1s var(--rw-ease) .3s backwards; }
+
+  .pria .rw__lb { bottom: 20px; }
+  .pria .rw__lb-stage { inset: 72px 16px 40px; }
+  .pria .rw__lb-top { padding: 16px 12px 0 20px; }
+  .pria .rw__lb-close { width: 44px; height: 44px; }
+  .pria .rw__lb-hint { bottom: 12px; }
+  .pria .rw__pin::after { max-width: 150px; }
+}
+
+/* ---------- Lembar ukuran di HP (dipindah ke <body>) ---------- */
+.pria-sheet { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; color: var(--rw-text); font-family: var(--font-teks); }
+.pria-sheet .rw__pick-scrim { position: fixed; inset: 0; background: rgb(71 67 41 / .38); opacity: 0; transition: opacity .5s var(--rw-ease); }
+.pria-sheet.is-open { pointer-events: auto; }
+.pria-sheet.is-open .rw__pick-scrim { opacity: 1; }
+.pria-sheet .rw__picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; max-height: min(82vh, 640px); overflow-y: auto; overscroll-behavior: contain; gap: 18px; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--rw-panel); border-radius: 20px 20px 0 0; box-shadow: 0 -24px 60px -24px rgb(71 67 41 / .4); animation: pria-sheet-up .65s var(--rw-ease-sheet); }
+.pria-sheet .rw__picker::before { content: ""; width: 34px; height: 4px; border-radius: 2px; background: var(--rw-line); align-self: center; }
+@keyframes pria-sheet-up { from { transform: translateY(100%); } }
+.pria-sheet .rw__picker-head { display: grid; grid-template-columns: 52px 1fr 44px; gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px dashed var(--rw-line); }
+.pria-sheet .rw__picker-head img { width: 52px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--latar); mix-blend-mode: multiply; }
+.pria-sheet .rw__picker-title { font-size: 12px; font-weight: 500; }
+.pria-sheet .rw__picker-price { font-size: 12px; color: var(--rw-muted); }
+.pria-sheet .rw__pick-close { width: 44px; height: 44px; display: grid; place-items: center; transition: transform .4s; }
+.pria-sheet .rw__pick-close:active { transform: rotate(90deg) scale(.9); }
+.pria-sheet .rw__confirm { min-height: 54px; }
+
+/* ---------- Kurangi gerak ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pria *, .pria *::before, .pria *::after, .pria-sheet *, .pria-sheet *::before, .pria-sheet *::after { animation: none !important; transition: none !important; }
+}
+
+/* Toast "masuk keranjang" (dipasang di <body>) */
+.pria-toast { position: fixed; left: 50%; bottom: 24px; z-index: 2147483002; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--teks); color: var(--teks-di-gelap); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.pria-toast.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pria-toast { transition: none; } }

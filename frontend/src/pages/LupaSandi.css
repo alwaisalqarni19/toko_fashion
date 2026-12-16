@@ -1,0 +1,31 @@
+/* Halaman Lupa kata sandi: indikator langkah, kotak simulasi, tautan kirim ulang */
+.lupa__langkah { list-style: none; margin: 0 0 22px; padding: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--teks-redup); }
+.lupa__langkah li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.lupa__langkah span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px dashed var(--teks); font-size: 12px; }
+.lupa__langkah .is-aktif { color: var(--teks); }
+.lupa__langkah .is-aktif span { background: var(--aksen); color: var(--teks-di-aksen); border: 1px solid var(--aksen); }
+.lupa__langkah .is-selesai { color: var(--teks); }
+.lupa__langkah .is-selesai span { background: var(--teks); color: var(--teks-di-gelap); border: 1px solid var(--teks); }
+
+.lupa__judul { margin: 0; font-family: var(--font-judul); font-weight: 400; font-size: 30px; line-height: 1; outline: none; }
+.lupa__teks { margin: 0; font-size: 14px; line-height: 1.55; color: var(--teks-redup); }
+.lupa__teks strong { color: var(--teks); }
+
+/* Kotak simulasi (pengganti email) */
+.lupa__simulasi { padding: 14px 16px; border: 1px dashed var(--aksen); border-radius: 14px; background: rgb(252 117 180 / .08); }
+.lupa__simulasi-label { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8c2456; }
+.lupa__simulasi-kode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.lupa__simulasi-kode strong { font-family: var(--font-judul); font-weight: 400; font-size: 32px; letter-spacing: .18em; user-select: all; }
+.lupa__simulasi-kode .tombol-garis { min-height: 40px; padding: 0 18px; }
+.lupa__simulasi-ket { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--teks-redup); }
+
+.lupa__pesan { text-align: center; margin: -6px 0 0; }
+.lupa__pesan:empty, .lupa__info:empty { display: none; }
+.lupa__info { margin: -6px 0 0; text-align: center; font-size: 13px; font-weight: 500; }
+.lupa__ulang { margin: 0; text-align: center; font-size: 14px; color: var(--teks-redup); }
+.lupa__tautan { padding: 0; font: inherit; font-weight: 600; color: var(--teks); border-bottom: 1px solid currentColor; }
+.lupa__tautan:hover:not(:disabled) { color: var(--aksen); }
+.lupa__tautan:disabled { opacity: .6; cursor: not-allowed; border-bottom-style: dashed; }
+.lupa__tautan:focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; }
+.lupa__selesai { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.lupa__selesai .tombol-pink { width: 100%; }

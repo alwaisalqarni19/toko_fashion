@@ -1,0 +1,110 @@
+/* Halaman Masuk, Daftar, Pesanan Saya, Favorit, Tentang, Kontak */
+
+/* ---------- Masuk & Daftar ---------- */
+.akun { max-width: 480px; }
+.akun__kartu .tombol-pink { width: 100%; }
+.akun__sandi { display: flex; align-items: center; gap: 8px; }
+.akun__sandi input { flex: 1; min-width: 0; }
+.akun__sandi button { flex: none; min-height: 44px; padding: 0 14px; border: 1px dashed var(--teks); border-radius: 12px; font-size: 12.5px; font-weight: 500; }
+.akun__sandi button:hover { border-style: solid; }
+.akun__petunjuk { margin: 0; font-size: 12.5px; color: var(--teks-redup); }
+.akun__petunjuk:empty { display: none; }
+.akun__galat { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgb(252 117 180 / .18); color: #8c2456; font-size: 14px; font-weight: 500; }
+.akun__bawah { margin: 20px 0 0; font-size: 14px; color: var(--teks-redup); text-align: center; }
+.akun__bawah a { color: var(--teks); font-weight: 600; border-bottom: 1px solid currentColor; }
+.akun__bawah a:hover { color: var(--aksen); }
+/* Lupa kata sandi (tautan di bawah isian sandi) */
+.akun__lupa { margin: -10px 0 0; text-align: right; font-size: 13px; }
+.akun__lupa a { color: var(--teks); font-weight: 500; border-bottom: 1px solid currentColor; }
+.akun__lupa a:hover { color: var(--aksen); }
+
+/* Pemisah "atau" dan tombol Google */
+.akun__atau { display: flex; align-items: center; gap: 14px; margin: 22px 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teks-redup); }
+.akun__atau::before, .akun__atau::after { content: ""; flex: 1; border-top: 1px dashed var(--warna-garis); }
+.tombol-google { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 24px; border: 1px dashed var(--teks); border-radius: 999px; background: var(--latar); font-size: 14px; font-weight: 600; transition: background-color .25s, color .25s; }
+.tombol-google:hover { border-style: solid; background: var(--teks); color: var(--teks-di-gelap); }
+.tombol-google:disabled { opacity: .5; cursor: not-allowed; }
+.tombol-google:focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; }
+
+.akun__catatan { margin: 14px auto 0; max-width: 40ch; font-size: 12px; line-height: 1.5; color: var(--teks-redup); text-align: center; }
+
+/* Kotak "Akun admin demo" (hanya saat npm run dev) */
+.admin-demo { margin-top: 20px; padding: 16px 18px; border: 1px dashed var(--aksen); border-radius: 16px; background: rgb(252 117 180 / .08); }
+.admin-demo__label { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8c2456; }
+.admin-demo__judul { margin: 4px 0 6px; font-weight: 700; font-size: 15px; }
+.admin-demo__teks { margin: 0; font-size: 13px; line-height: 1.55; color: var(--teks-redup); }
+.admin-demo code { padding: 1px 6px; border-radius: 6px; background: var(--latar); font-size: .92em; }
+.admin-demo__buat { margin-top: 12px; width: 100%; }
+.admin-demo__hasil { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.admin-demo__sandi { display: block; padding: 10px 12px !important; font-size: 17px !important; font-weight: 700; letter-spacing: .06em; text-align: center; user-select: all; }
+.admin-demo__aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.admin-demo__aksi > * { min-height: 42px; width: 100%; padding: 0 12px; font-size: 13px; }
+
+/* ---------- Pesanan Saya ---------- */
+.saya__kepala { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.saya__keluar { min-height: 42px; }
+.pesanan-daftar { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.pesanan-kartu { padding: 0; overflow: hidden; }
+.pesanan-kartu summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto auto; align-items: center; gap: 16px; padding: 20px 24px; }
+.pesanan-kartu summary::-webkit-details-marker { display: none; }
+.pesanan-kartu summary:focus-visible { outline: 2px dashed var(--aksen); outline-offset: -4px; border-radius: 18px; }
+.pesanan-kartu__nomor { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pesanan-kartu__tanggal { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--teks-redup); }
+.pesanan-kartu__barang { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pesanan-kartu__barang img { width: 40px; height: 48px; object-fit: contain; border-radius: 8px; background: var(--latar); mix-blend-mode: multiply; }
+.pesanan-kartu__barang span { font-size: 12.5px; color: var(--teks-redup); white-space: nowrap; }
+.pesanan-kartu__total { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.pesanan-kartu__panah { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px dashed var(--teks); transition: transform .3s; }
+.pesanan-kartu[open] .pesanan-kartu__panah { transform: rotate(180deg); }
+.pesanan-kartu__isi { padding: 0 24px 22px; border-top: 1px dashed var(--warna-garis); }
+.pesanan-kartu__info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 18px 0 8px; font-size: 13.5px; }
+.pesanan-kartu__info p { margin: 0; }
+.pesanan-kartu__info span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teks-redup); margin-bottom: 2px; }
+/* Status pembayaran online di panel rincian */
+.pesanan-kartu__ket-bayar { margin: 8px 0 0; font-size: 12.5px; color: var(--teks-redup); text-align: center; }
+.pesanan-kartu__bayar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--latar); }
+.pesanan-kartu__bayar > span:first-child { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teks-redup); }
+.pesanan-kartu__bayar .tombol-pink { margin-left: auto; }
+
+/* Lencana status */
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status--diproses { background: rgb(252 117 180 / .2); color: #8c2456; }
+.status--dikirim { background: rgb(71 67 41 / .12); color: var(--teks); }
+.status--selesai { background: var(--teks); color: var(--teks-di-gelap); }
+.status--batal { background: rgb(176 48 108 / .12); color: #8c2456; }
+
+/* ---------- Favorit ---------- */
+.favorit-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.favorit-grid li { position: relative; }
+.favorit-grid .tombol-hati { position: absolute; top: 10px; right: 10px; z-index: 2; }
+
+/* ---------- Tentang & Kontak ---------- */
+.tentang { max-width: 860px; }
+.tentang__lead { margin: 0; max-width: 34ch; font-family: var(--font-judul); font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: .01em; }
+.tentang__kolom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.tentang__kolom h2 { margin: 0 0 8px; font-family: var(--font-judul); font-weight: 400; font-size: 28px; }
+.tentang__kolom p { margin: 0; line-height: 1.6; color: var(--teks-redup); }
+.tentang__aksi { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.kontak { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; align-items: start; }
+.kontak__info { display: flex; flex-direction: column; gap: 18px; }
+.kontak__info p { margin: 0; line-height: 1.6; }
+.kontak__info span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teks-redup); }
+.kontak__terkirim { text-align: center; padding: 20px 0; }
+.kontak__terkirim p { color: var(--teks-redup); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .favorit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kontak { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .favorit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tentang__kolom { grid-template-columns: 1fr; }
+  .pesanan-kartu summary { grid-template-columns: minmax(0, 1fr) auto; padding: 16px; }
+  .pesanan-kartu__barang { grid-column: 1 / -1; grid-row: 2; }
+  .pesanan-kartu__total { grid-column: 1; grid-row: 3; text-align: left; }
+  .pesanan-kartu__panah { grid-column: 2; grid-row: 3; justify-self: end; }
+  .pesanan-kartu__isi { padding: 0 16px 18px; }
+  .pesanan-kartu__info { grid-template-columns: 1fr; }
+}

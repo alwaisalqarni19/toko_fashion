@@ -1,0 +1,116 @@
+/* Etalase — satu rak produk di halaman Rak. Latar pasir, judul Bebas, aksen pink. */
+.etalase {
+  padding: clamp(44px, 6vw, 80px) var(--tepi) clamp(48px, 6vw, 88px);
+  background: var(--latar);
+  color: var(--teks);
+  border-top: 1px dashed var(--warna-garis);
+  scroll-margin-top: calc(var(--tinggi-navbar) + 56px); /* di bawah navbar & tab rak */
+}
+
+/* ---------- Kepala: judul + alat ---------- */
+.etalase__kepala { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(28px, 4vw, 48px); }
+.etalase__eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--teks-redup); }
+.etalase__judul { margin: 0; max-width: 24ch; font-family: var(--font-judul); font-weight: 400; font-size: clamp(40px, 5vw, 76px); line-height: .9; letter-spacing: .01em; }
+.etalase__jumlah { margin-left: 8px; font-family: var(--font-teks); font-size: 14px; font-weight: 500; letter-spacing: .04em; color: var(--aksen); vertical-align: top; position: relative; top: .5em; }
+
+.etalase__alat { display: flex; align-items: center; gap: 12px; }
+.etalase__acak { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; border: 1px dashed var(--teks); border-radius: 999px; background: var(--kartu); font-size: 13px; font-weight: 500; transition: background-color .25s, color .25s; }
+.etalase__acak svg { width: 18px; height: 18px; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.etalase__acak:hover { background: var(--teks); color: var(--teks-di-gelap); border-style: solid; }
+.etalase__acak:hover svg { transform: rotate(180deg); }
+.etalase__acak:active { transform: scale(.97); }
+
+.etalase__rapat { display: inline-flex; padding: 3px; border: 1px dashed var(--teks); border-radius: 999px; background: var(--kartu); }
+.etalase__rapat button { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 999px; color: var(--teks-redup); transition: background-color .25s, color .25s; }
+.etalase__rapat button:hover { color: var(--teks); }
+.etalase__rapat button[aria-checked="true"] { background: var(--teks); color: var(--teks-di-gelap); }
+.etalase__ikon { display: flex; gap: 2px; height: 14px; }
+.etalase__ikon i { width: 3px; border-radius: 1px; background: currentColor; }
+
+/* ---------- Rak ---------- */
+/* Kolom tanpa jarak, supaya papan rak tiap sel menyambung jadi satu papan per baris */
+.etalase__rak { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--kolom, 6), minmax(0, 1fr)); row-gap: clamp(28px, 4vw, 48px); }
+.etalase.rapat-renggang { --kolom: 3; }
+.etalase.rapat-sedang { --kolom: 4; }
+.etalase.rapat-rapat { --kolom: 6; }
+
+/* Tiap sel: baris 1 produk (+ bayangan), baris 2 papan, baris 3 nama & harga */
+.etalase__sel { position: relative; display: grid; grid-template-rows: auto 12px auto; align-content: start; }
+
+.etalase__produk { grid-row: 1; grid-column: 1; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: var(--rasio, 4 / 3); min-height: 0; padding: 0 8%; outline: none; }
+/* Seluruh sel bisa diklik (nama & harga juga) */
+.etalase__produk::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.etalase__produk img {
+  width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  mix-blend-mode: multiply; /* latar putih foto menyatu dengan pasir */
+  -webkit-user-drag: none;
+  transform-origin: 50% 100%;
+  transition: transform .5s cubic-bezier(.3, 1.4, .5, 1);
+}
+/* Foto kotak dengan bayangan bawaan: diperbesar & diturunkan supaya sol menapak di papan */
+/* Bayangan bawaannya dipotong (clip-path), diganti bayangan rak yang sama dengan sepatu lain */
+.etalase__produk.ada-bayangan img { height: 135%; flex: none; position: relative; top: 33%; clip-path: inset(0 0 23% 0); }
+.etalase__produk:focus-visible { outline: 2px dashed var(--aksen); outline-offset: -4px; border-radius: 12px; }
+
+/* Foto berlatar (lookbook): tampil dalam bingkai kartu yang berdiri di rak */
+.etalase.berbingkai .etalase__produk { padding: 0 10%; }
+.etalase.berbingkai .etalase__produk img { mix-blend-mode: normal; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 5px var(--kartu), 0 10px 18px rgb(71 67 41 / .18); width: auto; max-width: 100%; aspect-ratio: 1; height: auto; max-height: calc(100% - 5px); margin-bottom: 5px; }
+
+/* Tombol hati di pojok kanan atas sel: muncul saat hover (selalu terlihat bila aktif / layar sentuh) */
+.etalase__hati { position: absolute; top: 4px; right: 6px; z-index: 3; opacity: 0; transition: opacity .25s; }
+.etalase__sel:hover .etalase__hati, .etalase__hati:focus-within, .etalase__hati:has(.is-aktif) { opacity: 1; }
+@media (hover: none) { .etalase__hati { opacity: 1; } }
+
+/* Bayangan lonjong di atas papan, mengecil saat produk terangkat */
+.etalase__bayangan { grid-row: 1; grid-column: 1; align-self: end; justify-self: center; width: 66%; height: 12px; margin-bottom: -5px; border-radius: 50%; background: radial-gradient(closest-side, rgb(71 67 41 / .34), transparent); filter: blur(3px); pointer-events: none; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .5s; }
+
+/* Papan rak tipis: sisi atas terang, tepi depan lebih gelap, bayangan jatuh ke dinding */
+.etalase__papan { position: relative; grid-row: 2; background: linear-gradient(#fbf6f0 0 40%, #d6c2ad 40% 100%); box-shadow: 0 1px 0 rgb(71 67 41 / .25), 0 16px 20px -10px rgb(71 67 41 / .4); }
+.etalase__sel:nth-child(1) .etalase__papan { border-radius: 3px 0 0 3px; }
+.etalase__sel:last-child .etalase__papan { border-radius: 0 3px 3px 0; }
+
+.etalase__info { grid-row: 3; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 0; text-align: center; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+.etalase__nama { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.etalase__harga { font-size: 12.5px; color: var(--teks-redup); font-variant-numeric: tabular-nums; }
+.etalase__rating { margin-top: 3px; font-size: 11.5px; }
+
+/* Hover / fokus: produk terangkat & miring sedikit, nama & harga muncul */
+.etalase__sel:hover .etalase__produk img,
+.etalase__produk:focus-visible img { transform: translateY(-10%) rotate(-5deg); }
+.etalase__sel:hover .etalase__bayangan,
+.etalase__sel:has(:focus-visible) .etalase__bayangan { transform: scale(.7); opacity: .55; }
+.etalase__sel:hover .etalase__info,
+.etalase__sel:has(:focus-visible) .etalase__info { opacity: 1; transform: none; }
+.etalase__sel:hover .etalase__nama { color: var(--aksen); }
+
+/* Layar sentuh tanpa hover: nama & harga selalu terlihat */
+@media (hover: none) {
+  .etalase__info { opacity: 1; transform: none; }
+}
+
+/* ---------- Animasi masuk: produk turun ke rak satu per satu ---------- */
+.etalase:not(.is-terlihat) .etalase__produk img { opacity: 0; }
+.etalase.is-terlihat .etalase__produk img { animation: etalase-turun .8s calc(var(--i) * 55ms) cubic-bezier(.3, 1.35, .5, 1) backwards; }
+@keyframes etalase-turun { from { opacity: 0; transform: translateY(-36px) rotate(4deg); } }
+/* Animasi masuk cukup sekali; produk yang muncul karena filter dianimasikan dari Etalase.tsx */
+.etalase.sudah-masuk .etalase__produk img { animation: none; }
+
+/* ---------- Tablet & HP: kolom lebih sedikit ---------- */
+@media (max-width: 1023px) {
+  .etalase.rapat-renggang { --kolom: 2; }
+  .etalase.rapat-sedang { --kolom: 3; }
+  .etalase.rapat-rapat { --kolom: 4; }
+}
+@media (max-width: 599px) {
+  .etalase.rapat-renggang { --kolom: 1; }
+  .etalase.rapat-sedang { --kolom: 2; }
+  .etalase.rapat-rapat { --kolom: 3; }
+  .etalase__nama { font-size: 12px; }
+  .etalase__harga { font-size: 11.5px; }
+  .etalase__alat { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etalase *, .etalase *::after { animation: none !important; transition: none !important; }
+  .etalase:not(.is-terlihat) .etalase__produk img { opacity: 1; }
+}

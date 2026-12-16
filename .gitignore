@@ -1,0 +1,14 @@
+# Dependensi & hasil build
+node_modules/
+dist/
+
+# Rahasia: JANGAN pernah di-commit
+.env
+.env.*
+!.env.example
+
+# Lain-lain
+*.log
+.DS_Store
+_to_delete/
+

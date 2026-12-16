@@ -1,0 +1,187 @@
+/* Navbar tetap di atas, kecil dan rapi (gaya acuan "Borough") */
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--tinggi-navbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--tepi);
+  background: var(--latar);
+  border-bottom: 1px solid var(--warna-garis);
+  gap: 18px;
+}
+
+/* Logo horizontal (SVG): tinggi 44px di layar lebar, 36px di HP */
+.navbar__logo {
+  margin-right: auto; /* logo di kiri, sisanya merapat ke kanan */
+  display: flex;
+  align-items: center;
+  flex: none;
+  border-radius: 6px;
+}
+.navbar__logo img { display: block; height: 44px; width: auto; }
+/* Layar lebar yang agak sempit (1180–1365px): menu lengkap masih tampil, logo sedikit diperkecil supaya muat */
+@media (max-width: 1365px) {
+  .navbar__logo img { height: 36px; }
+}
+@media (max-width: 759px) {
+  .navbar__logo img { height: 36px; }
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+}
+
+.navbar__link {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color var(--transisi);
+}
+.navbar__link:hover {
+  color: var(--aksen);
+}
+/* Halaman yang sedang dibuka (mis. Rak) diberi garis bawah */
+.navbar__link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--aksen);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Submenu Koleksi (Mix & Match): dropdown kecil saat hover/fokus atau tombol panah */
+.navbar__grup { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.navbar__panah {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--teks);
+  transition: transform var(--transisi), color var(--transisi);
+}
+.navbar__panah:hover { color: var(--aksen); }
+.navbar__grup.is-terbuka .navbar__panah { transform: rotate(180deg); }
+.navbar__sub {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -16px;
+  min-width: 170px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--latar);
+  box-shadow: 0 0 0 1px var(--warna-garis), 0 12px 24px -12px rgb(71 67 41 / .35);
+  display: none;
+}
+/* Jembatan tak terlihat supaya hover tidak putus saat kursor turun ke submenu */
+.navbar__sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.navbar__grup:hover .navbar__sub,
+.navbar__grup.is-terbuka .navbar__sub { display: block; }
+.navbar__sublink { display: block; padding: 8px 0; white-space: nowrap; text-align: left; } /* juga dipakai <button> (anak menu ke section Beranda) */
+
+.navbar__keranjang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Lingkaran pink berisi jumlah barang */
+.navbar__jumlah {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--aksen);
+  color: var(--teks-di-aksen);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Favorit & akun: ikon saja di desktop */
+.navbar__ikon { position: relative; display: inline-flex; align-items: center; gap: 10px; }
+.navbar__ikon svg { width: 20px; height: 20px; }
+.navbar__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; /* hanya untuk pembaca layar */
+}
+.navbar__titik {
+  position: absolute; top: -7px; right: -10px; min-width: 17px; height: 17px; padding: 0 4px;
+  display: grid; place-items: center; border-radius: 999px; background: var(--aksen); color: var(--teks-di-aksen);
+  font-size: 10px; font-weight: 700; letter-spacing: 0;
+}
+.navbar__inisial {
+  width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--teks); color: var(--teks-di-gelap); font-size: 12px; font-weight: 700; letter-spacing: 0;
+}
+.navbar__ikon[aria-current="page"] { text-decoration: none; color: var(--aksen); }
+
+/* Tombol kaca pembesar */
+.navbar__cari {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px dashed var(--teks);
+  border-radius: 50%;
+  transition: background-color var(--transisi), color var(--transisi);
+}
+.navbar__cari svg { width: 18px; height: 18px; }
+.navbar__cari:hover,
+.navbar__cari[aria-expanded="true"] {
+  background: var(--teks);
+  color: var(--teks-di-gelap);
+  border-style: solid;
+}
+
+.navbar__toggle {
+  display: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* HP & tablet kecil: menu jadi panel di bawah navbar */
+@media (max-width: 1179px) {
+  .navbar__toggle {
+    display: block;
+  }
+  .navbar__menu {
+    position: absolute;
+    top: var(--tinggi-navbar);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px var(--tepi) 20px;
+    background: var(--latar);
+    border-bottom: 1px solid var(--warna-garis);
+    display: none;
+  }
+  .navbar__menu.is-terbuka {
+    display: flex;
+  }
+  .navbar__link {
+    width: 100%;
+    padding: 14px 0;
+    text-align: left;
+    font-size: 15px;
+  }
+  /* Submenu di menu HP: selalu tampil, menjorok di bawah Koleksi */
+  .navbar__grup { flex-direction: column; align-items: stretch; width: 100%; gap: 0; }
+  .navbar__panah { display: none; }
+  .navbar__sub { position: static; display: block; min-width: 0; padding: 0 0 0 18px; background: none; box-shadow: none; }
+  .navbar__sub::before { display: none; }
+  .navbar__sublink { padding: 12px 0; font-size: 14px; }
+  /* Favorit & akun di menu HP: ikon + tulisan, angka di samping */
+  .navbar__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .navbar__titik { position: static; }
+}

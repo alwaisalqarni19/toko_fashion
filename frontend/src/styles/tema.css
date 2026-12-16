@@ -1,0 +1,47 @@
+/*
+  tema.css — SATU-SATUNYA sumber warna dan font.
+  Komponen lain hanya boleh memakai variabel di bawah ini.
+  Font di-host lokal lewat paket @fontsource (subset latin saja).
+*/
+@import "@fontsource/bebas-neue/latin-400.css";
+@import "@fontsource/pacifico/latin-400.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-400-italic.css"; /* harga & keterangan miring */
+
+:root {
+  /* Palet (hex dibaca dari gambar, menunggu konfirmasi pemilik) */
+  --warna-pasir: #f0e5db;   /* Soft Sand: latar utama, kartu */
+  --warna-mocha: #474329;   /* Mocha Green: teks utama, blok gelap */
+  --warna-pink: #fc75b4;    /* Watermelon Pink: aksen saja */
+
+  /* Turunan palet (masih dari tiga warna di atas) */
+  --warna-mocha-redup: rgb(71 67 41 / 0.7); /* teks sekunder di atas pasir */
+  --warna-garis: rgb(71 67 41 / 0.18);      /* garis tipis pemisah */
+  --warna-pasir-redup: rgb(240 229 219 / 0.75); /* teks sekunder di atas mocha */
+  --warna-pasir-terang: #f8f2ec; /* pasir dicampur putih: pil, struk, laci (pengganti putih) */
+
+  /* Peran warna: pakai ini di komponen */
+  --latar: var(--warna-pasir);
+  --teks: var(--warna-mocha);
+  --teks-redup: var(--warna-mocha-redup);
+  --aksen: var(--warna-pink);
+  --latar-gelap: var(--warna-mocha);
+  --teks-di-gelap: var(--warna-pasir);
+  --kartu: var(--warna-pasir-terang);
+  /* Tulisan DI ATAS latar pink: Mocha yang lebih tua supaya lolos kontras WCAG AA
+     (Mocha biasa di atas pink hanya 3,97:1; yang ini ±6,2:1) */
+  --teks-di-aksen: color-mix(in srgb, var(--warna-mocha) 55%, black);
+
+  /* Font: satu per peran */
+  --font-judul: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-script: "Pacifico", cursive;
+  --font-teks: "Inter", system-ui, sans-serif;
+
+  /* Ukuran dan jarak umum */
+  --tinggi-navbar: 64px;
+  --tepi: clamp(16px, 4vw, 48px);  /* jarak kiri-kanan halaman */
+  --radius: 999px;                 /* tombol berbentuk pil */
+  --transisi: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}

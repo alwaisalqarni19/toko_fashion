@@ -1,0 +1,95 @@
+/* ---------- Section Rating Tertinggi (Beranda) ---------- */
+.rt {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+  padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 72px);
+  background: var(--latar);
+  color: var(--teks);
+}
+
+/* Kepala: tetap di kiri saat daftar di-scroll */
+.rt__kepala { position: sticky; top: calc(var(--tinggi-navbar) + 32px); }
+.rt__eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--teks-redup); }
+.rt__judul { margin: 10px 0 0; font-family: var(--font-judul); font-weight: 400; font-size: clamp(56px, 7vw, 112px); line-height: .86; letter-spacing: .01em; }
+.rt__script { margin: 6px 0 0; font-family: var(--font-script); font-size: clamp(18px, 1.8vw, 24px); color: var(--aksen); transform: rotate(-3deg); transform-origin: left; }
+.rt__catatan { margin: 26px 0 0; padding-top: 16px; max-width: 32ch; border-top: 1px dashed var(--warna-garis); font-size: 13px; line-height: 1.6; color: var(--teks-redup); }
+
+/* Daftar peringkat */
+.rt__daftar { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--teks); }
+.rt__baris {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(64px, 7vw, 108px) clamp(104px, 11vw, 150px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 32px);
+  padding: clamp(18px, 2vw, 26px) clamp(4px, 1vw, 14px);
+  border-bottom: 1px dashed var(--warna-garis);
+  transition: background-color .3s;
+}
+.rt__baris:hover { background: var(--warna-pasir-terang); }
+
+/* Nomor: angka berongga, peringkat 1 terisi pink */
+.rt__nomor { font-family: var(--font-judul); font-size: clamp(56px, 6.4vw, 104px); line-height: .8; color: transparent; -webkit-text-stroke: 1.4px var(--warna-mocha); font-variant-numeric: tabular-nums; }
+.rt__baris:first-child .rt__nomor { color: var(--warna-pink); -webkit-text-stroke-color: var(--warna-pink); }
+
+/* Foto di atas kartu pasir, dengan bayangan kecil di bawah */
+.rt__foto { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: var(--kartu); overflow: hidden; }
+.rt__foto img { width: 80%; height: 80%; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.rt__baris:hover .rt__foto img { transform: translateY(-6px) rotate(-4deg); }
+
+.rt__nama { margin: 0; font-family: var(--font-judul); font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); line-height: .95; letter-spacing: .01em; }
+.rt__nilai { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--teks-redup); font-variant-numeric: tabular-nums; }
+.rt__nilai b { color: var(--teks); font-weight: 600; }
+.rt__kutipan { margin: 12px 0 0; padding-left: 14px; border-left: 2px solid var(--warna-pink); max-width: 52ch; }
+.rt__kutipan p { margin: 0; font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rt__kutipan p::before { content: "\201C"; }
+.rt__kutipan p::after { content: "\201D"; }
+.rt__kutipan footer { margin-top: 4px; font-size: 12px; color: var(--teks-redup); }
+.rt__kutipan footer::before { content: "\2014\00a0"; }
+
+.rt__aksi { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.rt__harga { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rt__tombol { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 20px; border-radius: var(--radius); background: var(--aksen); color: var(--teks-di-aksen); font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s, color .25s; }
+.rt__tombol span { transition: transform .3s; }
+.rt__tombol:hover { background: var(--teks); color: var(--teks-di-gelap); }
+.rt__tombol:hover span { transform: translateX(3px); }
+.rt__tombol:focus-visible { outline: 2px solid var(--teks); outline-offset: 3px; }
+
+/* Tablet & laptop kecil: kepala di atas daftar (daftar butuh lebar penuh) */
+@media (max-width: 1199px) {
+  .rt { grid-template-columns: 1fr; }
+  .rt__kepala { position: static; }
+  .rt__catatan { max-width: 52ch; }
+  .rt__kepala { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; align-items: end; }
+  .rt__eyebrow, .rt__judul, .rt__script { grid-column: 1; }
+  .rt__catatan { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin: 0; }
+}
+@media (max-width: 760px) {
+  .rt__kepala { display: block; }
+  .rt__catatan { margin-top: 22px; }
+}
+
+/* HP: nomor & foto di baris pertama, teks dan tombol di bawahnya */
+@media (max-width: 640px) {
+  .rt__baris {
+    grid-template-columns: auto 96px minmax(0, 1fr);
+    grid-template-areas: "nomor foto aksi" "isi isi isi";
+    align-items: end;
+    row-gap: 14px;
+    column-gap: 14px;
+    padding: 20px 0;
+  }
+  .rt__nomor { grid-area: nomor; align-self: start; font-size: 60px; }
+  .rt__foto { grid-area: foto; }
+  .rt__isi { grid-area: isi; }
+  .rt__aksi { grid-area: aksi; align-self: end; }
+  .rt__tombol { padding: 0 16px; min-height: 40px; font-size: 12px; }
+  .rt__baris:hover { background: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt__foto img, .rt__tombol span, .rt__baris { transition: none; }
+  .rt__baris:hover .rt__foto img, .rt__tombol:hover span { transform: none; }
+}

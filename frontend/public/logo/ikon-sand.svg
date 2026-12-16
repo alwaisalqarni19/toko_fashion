@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="AISANCE">
+<title>AISANCE</title>
+<g transform="translate(100 100) scale(0.92) translate(-100 -112)"><g fill="none" stroke="#F0E5DB" stroke-linejoin="miter">
+<path d="M100 74 V58 C100 48 107 42 115 42 C123 42 129 48 129 55 C129 62 123 67 116 67" stroke-width="5.27" stroke-linecap="round"/>
+<path d="M100 74 L50 166" stroke-width="4.03"/>
+<path d="M100 74 L150 166" stroke-width="12.4"/>
+<path d="M36 166 H66 M132 166 H168" stroke-width="4.03"/>
+<path d="M70 134 Q100 152 130 134" stroke="#FC75B4" stroke-width="5.58" stroke-linecap="round"/>
+</g></g></svg>

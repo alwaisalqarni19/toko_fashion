@@ -1,0 +1,168 @@
+/*
+  GantunganPria.css — port CSS referensi/4 ("Offcut").
+  Semua isi ada di satu "artboard" yang diskalakan JavaScript (seperti aslinya, 1500×1000),
+  tapi lebarnya mengikuti section supaya latar & marquee penuh dari ujung ke ujung.
+  Di HP lebar acuannya 900 supaya baju tidak terlalu kecil.
+  Tampilan: blok gelap Mocha Green (aslinya hitam), marquee pink (aslinya merah),
+  judul Bebas Neue + kata script pink seperti Hero.
+*/
+
+.rak {
+  --ink: var(--teks-di-gelap);
+  --mute: var(--warna-pasir-redup);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --rail-half: 600px; /* setengah panjang rel (di HP diubah JS) */
+
+  position: relative;
+  height: calc(100svh - var(--tinggi-navbar));
+  min-height: 520px;
+  overflow: clip;
+  background: var(--latar-gelap);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  scroll-margin-top: var(--tinggi-navbar);
+}
+
+/* Artboard: diskalakan dari pojok kiri atas */
+.rak .art { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: radial-gradient(70% 55% at 50% 40%, #5c5737, var(--latar-gelap)); }
+/* Isi setinggi 1000 di tengah artboard */
+.rak .isi { position: absolute; left: 0; right: 0; height: 1000px; }
+
+.rak .ui { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.rak .pill { height: 34px; padding: 0 20px; border: 1px dashed rgb(240 229 219 / .6); border-radius: 40px; display: inline-grid; place-items: center; color: var(--ink); transition: background .25s, color .25s, border-color .25s; }
+.rak .pill:hover { background: var(--ink); color: var(--latar-gelap); border-style: solid; }
+
+.rak .about { position: absolute; left: 46px; top: 46px; }
+.rak .contact { position: absolute; right: 46px; top: 46px; }
+.rak .about, .rak .contact { color: var(--ink); }
+
+/* Judul tengah: condensed + kata script pink (gaya Hero) */
+.rak .logo { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); margin: 0; font-family: var(--font-judul); font-weight: 400; font-size: 84px; line-height: 1; letter-spacing: .02em; color: var(--ink); white-space: nowrap; }
+.rak .logo-script { position: absolute; right: -.4em; bottom: -.32em; font-family: var(--font-script); font-size: .36em; letter-spacing: 0; color: var(--aksen); transform: rotate(-7deg); }
+
+/* ---------- Ruang 3D: dinding, lantai, lampu sorot ---------- */
+/* Perspektif untuk seluruh isi, supaya rel & baju bisa dimiringkan (parallax) */
+.rak .isi { perspective: 1600px; perspective-origin: 50% 32%; }
+/* Ruang menutupi seluruh artboard; --isi-top (dari JS) = posisi isi 1000px di dalamnya */
+.rak .ruang { position: absolute; inset: 0; pointer-events: none; overflow: hidden; perspective: 1600px; perspective-origin: 50% calc(var(--isi-top, 0px) + 320px); }
+/* Lantai: bidang miring menjauh ke belakang, dengan pantulan lampu */
+.rak .lantai { position: absolute; left: -40%; right: -40%; top: calc(var(--isi-top, 0px) + 640px); height: 1100px; transform-origin: 50% 0; transform: rotateX(62deg);
+  background:
+    radial-gradient(40% 60% at 50% 0%, rgb(240 229 219 / .16), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .10) 0 2px, transparent 2px 120px),
+    linear-gradient(#3b3822, #262415); }
+/* Garis pertemuan dinding & lantai */
+.rak .garis-lantai { position: absolute; left: 0; right: 0; top: calc(var(--isi-top, 0px) + 638px); height: 4px; background: linear-gradient(rgb(0 0 0 / .35), transparent); }
+/* Lampu sorot dari atas ke rel */
+.rak .lampu { position: absolute; inset: 0;
+  background: radial-gradient(650px 640px at 50% calc(var(--isi-top, 0px) + 80px), rgb(255 244 222 / .20), rgb(255 244 222 / .06) 55%, transparent 75%); mix-blend-mode: screen; }
+/* Sudut ruang lebih gelap (vinyet) */
+.rak .vinyet { position: absolute; inset: 0; background: radial-gradient(75% 70% at 50% 40%, transparent 55%, rgb(0 0 0 / .35)); }
+
+/* Panggung 3D: rel + baju + bayangan; dimiringkan JS mengikuti mouse */
+.rak .panggung { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+
+/* Rel krom + bayangannya di dinding + penyangga ke dinding */
+.rak .rail { position: absolute; left: calc(50% - var(--rail-half)); right: calc(50% - var(--rail-half)); top: 254px; height: 12px; border-radius: 6px; background: linear-gradient(#fafafa 0%, #b9bcc1 28%, #5d6066 55%, #a9adb3 78%, #e6e7e9 100%); box-shadow: 0 10px 18px rgb(0 0 0 / .35); }
+.rak .rail::before, .rak .rail::after { content: ""; position: absolute; top: -9px; width: 16px; height: 30px; border-radius: 5px; background: linear-gradient(90deg, #8d9096, #f3f3f4 45%, #7a7d83); }
+.rak .rail::before { left: -14px; }
+.rak .rail::after { right: -14px; }
+.rak .rail-bayang { position: absolute; left: calc(50% - var(--rail-half) + 30px); right: calc(50% - var(--rail-half) - 30px); top: 300px; height: 10px; border-radius: 6px; background: rgb(0 0 0 / .35); filter: blur(7px); }
+.rak .penyangga { position: absolute; top: 230px; width: 10px; height: 34px; border-radius: 3px; background: linear-gradient(90deg, #6f7278, #d9dadd 50%, #6f7278); box-shadow: 14px 22px 10px rgb(0 0 0 / .3); }
+.rak .penyangga.kiri { left: calc(50% - var(--rail-half) - 5px); }
+.rak .penyangga.kanan { left: calc(50% + var(--rail-half) - 5px); }
+
+/* Baju: g > angkat (maju saat disorot) > ayun (berayun pelan) > bayang + baju */
+.rak .rack { position: absolute; inset: 0; transform-style: preserve-3d; }
+.rak .g { position: absolute; top: 236px; width: 289px; height: 300px; margin-left: -144.5px; perspective: 900px; cursor: pointer; transition: left .75s var(--ease); }
+.rak .angkat { position: absolute; inset: 0; transition: transform .75s var(--ease); transform-style: preserve-3d; }
+.rak .g.face .angkat { transform: translateZ(90px) translateY(6px); }
+.rak .ayun { position: absolute; inset: 0; transform-origin: 50% 4%; animation: rak-ayun 5.5s ease-in-out infinite; animation-delay: var(--tunda, 0s); transform-style: preserve-3d; }
+.rak .g.face .ayun { animation-play-state: paused; }
+@keyframes rak-ayun { 0%, 100% { transform: rotateZ(-1.2deg) rotateY(-4deg); } 50% { transform: rotateZ(1.2deg) rotateY(4deg); } }
+
+.rak .g .baju, .rak .g .bayang { position: absolute; inset: 0; background-repeat: no-repeat; transform-origin: 50% 4%; transform: rotateY(-74deg); transition: transform .75s var(--ease), filter .75s, opacity .75s, translate .75s var(--ease); }
+.rak .g .baju { filter: brightness(.82) drop-shadow(0 18px 18px rgb(0 0 0 / .45)); }
+.rak .g.face .baju { transform: rotateY(0deg); filter: brightness(1.04) drop-shadow(0 26px 30px rgb(0 0 0 / .55)); }
+/* Bayangan baju jatuh ke dinding di belakang (agak ke kanan bawah, buram) */
+.rak .g .bayang { filter: brightness(0) blur(9px); opacity: .32; translate: 26px 34px; }
+.rak .g.face .bayang { transform: rotateY(0deg); opacity: .4; translate: 46px 54px; filter: brightness(0) blur(14px); }
+/* Bayangan lembut di lantai, tepat di bawah baju */
+.rak .g .lantai-bayang { position: absolute; left: 50%; top: 430px; width: 70px; height: 18px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .45), transparent); transition: width .75s var(--ease), opacity .75s; opacity: .7; }
+.rak .g.face .lantai-bayang { width: 220px; opacity: 1; }
+/* Saat satu baju disorot, baju lain sedikit lebih gelap (kesan kedalaman) */
+.rak.ada-sorot .g:not(.face) .baju { filter: brightness(.6) drop-shadow(0 18px 18px rgb(0 0 0 / .45)); }
+.rak .g:focus-visible { outline: none; }
+.rak .g:focus-visible .baju { outline: 2px dashed var(--aksen); outline-offset: 4px; }
+
+.rak .cap { position: absolute; top: 552px; transform: translateX(-50%); text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); white-space: nowrap; pointer-events: none; opacity: 0; transition: left .75s var(--ease), opacity .35s; }
+.rak .cap.on { opacity: 1; }
+.rak .cap b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+
+.rak .avail { position: absolute; left: 50%; top: 790px; transform: translateX(-50%); }
+
+/* Marquee pink di bawah */
+.rak .band { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: var(--aksen); color: var(--teks-di-aksen); overflow: hidden; display: flex; align-items: center; }
+.rak .band > div { display: flex; white-space: nowrap; font-size: 13px; font-weight: 600; letter-spacing: .14em; animation: rak-marq 22s linear infinite; }
+.rak .band span { padding-right: 22px; }
+@keyframes rak-marq { to { transform: translateX(-50%); } }
+
+/* ---------- Tampilan detail ---------- */
+.rak .det { position: absolute; inset: 0; pointer-events: none; }
+.rak.open .det, .rak.open .det button { pointer-events: auto; }
+.rak .det .hit { position: absolute; inset: 0; }
+.rak .big2, .rak .big { position: absolute; left: 50%; top: 244px; width: 473px; height: 492px; margin-left: -236.5px; background-repeat: no-repeat; opacity: 0; }
+.rak .big2 { pointer-events: none; }
+.rak .big { transform-origin: 50% 4%; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .5)); }
+/* Detail terasa 3D: baju besar dimiringkan JS mengikuti mouse, bayangan oval di lantai */
+.rak .big-miring { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.rak .big-lantai { position: absolute; left: 50%; top: 712px; width: 380px; height: 40px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .5), transparent); opacity: 0; transition: opacity .6s .2s; pointer-events: none; }
+.rak.open .big-lantai { opacity: 1; }
+
+.rak .arr { position: absolute; top: 452px; width: 46px; height: 46px; border-radius: 50%; border: 1px dashed rgb(240 229 219 / .5); display: grid; place-items: center; color: var(--ink); opacity: 0; transition: opacity .4s .25s, background .2s, color .2s; }
+.rak .arr:hover { background: var(--ink); color: var(--latar-gelap); }
+.rak .prev { left: calc(50% - 300px); }
+.rak .next { left: calc(50% + 254px); }
+
+.rak .info { position: absolute; left: 50%; top: 748px; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .5s .25s; width: 760px; }
+.rak .num { font-size: 11px; letter-spacing: .16em; color: var(--mute); }
+.rak .name { font-family: var(--font-judul); font-weight: 400; font-size: 48px; white-space: nowrap; line-height: 1; letter-spacing: .01em; color: var(--ink); margin: 8px 0 6px; }
+.rak .price { font-size: 13px; letter-spacing: .08em; color: var(--mute); margin-bottom: 16px; }
+
+/* Pilih ukuran + masuk keranjang (di zip 4 tombolnya hanya hiasan) */
+.rak .beli { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.rak .ukuran { display: none; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.rak .info.pilih .ukuran { display: flex; animation: rak-naik .5s var(--ease); }
+@keyframes rak-naik { from { opacity: 0; transform: translateY(8px); } }
+.rak .uk { min-width: 44px; }
+.rak .uk[aria-pressed="true"] { background: var(--ink); color: var(--latar-gelap); border-style: solid; }
+.rak .masuk { background: var(--aksen); color: var(--teks-di-aksen); border: 1px solid var(--aksen); }
+.rak .masuk:hover { background: var(--ink); border-color: var(--ink); }
+.rak .info:not(.pilih) .masuk { display: none; }
+
+.rak .close { position: absolute; right: 46px; top: 46px; opacity: 0; transition: opacity .4s .25s; color: var(--ink); }
+.rak .close:hover { color: var(--aksen); }
+.rak.open .info, .rak.open .arr, .rak.open .close { opacity: 1; }
+
+/* Saat detail terbuka, halaman di belakang memudar & buram */
+.rak .dim { transition: opacity .7s var(--ease), filter .7s; }
+.rak.open .dim { opacity: .12; filter: blur(2px); }
+.rak.open .dimmer { opacity: 0; pointer-events: none; }
+
+/* HP: artboard lebih sempit (700), teks diperbesar supaya tetap terbaca setelah diskalakan */
+.rak.hp .ui { font-size: 20px; }
+.rak.hp .pill { height: 52px; padding: 0 28px; }
+.rak.hp .about, .rak.hp .contact { top: 40px; }
+.rak.hp .logo { top: 90px; font-size: 96px; }
+.rak.hp .cap { font-size: 18px; top: 560px; }
+.rak.hp .info { width: 660px; }
+.rak.hp .num, .rak.hp .price { font-size: 20px; }
+.rak.hp .name { font-size: 56px; white-space: normal; }
+.rak.hp .close { right: 40px; top: 40px; }
+.rak.hp .band { height: 60px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rak .ayun { animation: none; }
+  .rak *, .rak *::before, .rak *::after { animation: none !important; transition: none !important; }
+}

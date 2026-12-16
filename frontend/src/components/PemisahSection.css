@@ -1,0 +1,38 @@
+/* Pita transisi antar-section: strip gelap Mocha yang tipis, teks Pasir, aksen Pink */
+.pemisah {
+  position: relative;
+  background: var(--latar); /* sudut membulat pita terlihat di atas latar pasir */
+  overflow: hidden;
+}
+.pemisah__pita {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0 14px;
+  overflow: hidden;
+  background: var(--latar-gelap);
+  color: var(--teks-di-gelap);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Baris nama yang bergeser */
+.pemisah__baris {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-judul);
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+.pemisah__baris span { display: inline-flex; align-items: center; gap: 0.3em; padding-right: 0.3em; }
+.pemisah__baris i { font-style: normal; font-size: 0.4em; color: var(--aksen); }
+
+/* Satu baris kecil di bawahnya: nomor & nama di kiri, kalimat di kanan */
+.pemisah__isi { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 0 var(--tepi); }
+.pemisah__nomor { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.pemisah__nomor span { color: var(--aksen); font-weight: 700; }
+.pemisah__kalimat { margin: 0; font-family: var(--font-script); font-size: clamp(15px, 1.4vw, 18px); color: var(--aksen); }

@@ -1,0 +1,15 @@
+/* Pemberitahuan stok: kartu gelap Mocha di tengah bawah layar */
+.pemberitahuan-wadah { position: fixed; left: 0; right: 0; bottom: 24px; z-index: 300; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.pemberitahuan {
+  display: flex; align-items: center; gap: 12px; max-width: 480px; padding: 12px 12px 12px 14px;
+  border-radius: 16px; background: var(--latar-gelap); color: var(--teks-di-gelap);
+  box-shadow: 0 14px 34px rgb(71 67 41 / .3);
+  pointer-events: auto;
+  animation: pemberitahuan-muncul .45s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes pemberitahuan-muncul { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+.pemberitahuan p { margin: 0; font-size: 14px; line-height: 1.4; }
+.pemberitahuan__ikon { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--aksen); color: var(--teks-di-aksen); font-weight: 700; font-size: 14px; }
+.pemberitahuan button { flex: none; width: 28px; height: 28px; border-radius: 50%; font-size: 18px; line-height: 1; color: var(--teks-di-gelap); opacity: .75; }
+.pemberitahuan button:hover { opacity: 1; background: rgb(240 229 219 / .15); }
+@media (prefers-reduced-motion: reduce) { .pemberitahuan { animation: none; } }

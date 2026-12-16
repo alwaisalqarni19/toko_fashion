@@ -1,0 +1,215 @@
+/* Pelacak Pesanan: token anatomy disesuaikan dengan tema AISANCE (pasir & mocha) */
+.pelacak {
+  --pk-mocha: var(--warna-mocha);
+  --pk-pasir: var(--warna-pasir);
+  margin: 28px 0 0;
+}
+
+.pelacak .iso {
+  --anatomy-card: var(--warna-pasir-terang);
+  --anatomy-paper: var(--warna-pasir-terang);
+  --anatomy-face: var(--warna-pasir-terang);
+  --anatomy-top: var(--warna-pasir-terang);
+  --anatomy-lit-top: var(--warna-pasir-terang);
+  --anatomy-shade-0: color-mix(in srgb, var(--pk-mocha) 19%, var(--pk-pasir));
+  --anatomy-shade-1: color-mix(in srgb, var(--pk-mocha) 13%, var(--pk-pasir));
+  --anatomy-shade-2: color-mix(in srgb, var(--pk-mocha) 8%, var(--pk-pasir));
+  --anatomy-shade-3: color-mix(in srgb, var(--pk-mocha) 3%, var(--pk-pasir));
+  --anatomy-lit-shade: color-mix(in srgb, var(--pk-mocha) 8%, var(--pk-pasir));
+  --anatomy-hi: color-mix(in srgb, var(--pk-mocha) 82%, var(--warna-pasir-terang));
+  --anatomy-mid: color-mix(in srgb, var(--pk-mocha) 52%, var(--warna-pasir-terang));
+  --anatomy-lo: color-mix(in srgb, var(--pk-mocha) 34%, var(--warna-pasir-terang));
+  --anatomy-faint: color-mix(in srgb, var(--pk-mocha) 20%, var(--warna-pasir-terang));
+  --anatomy-lit: var(--pk-mocha);
+  --anatomy-dot: color-mix(in srgb, var(--pk-mocha) 82%, var(--warna-pasir-terang));
+  --anatomy-text: var(--teks);
+  --anatomy-muted: var(--teks-redup);
+  --anatomy-halo: var(--pk-mocha);
+  --anatomy-halo-opacity: 0.2;
+  --anatomy-mono: var(--font-teks);
+  --anatomy-weight: 0.6px;
+}
+
+.pelacak__plat {
+  padding: 40px 14px 46px;
+  box-shadow: 0 0 0 1px var(--warna-garis);
+}
+.pelacak .iso-plate-corner {
+  font-size: 11px;
+}
+
+.pelacak__kanvas {
+  position: relative;
+}
+.pelacak__kanvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pelacak__kanvas .pelacak__halo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Paket: karton sedikit lebih gelap dari mesin */
+.pk-paket {
+  --anatomy-paper: color-mix(in srgb, var(--pk-mocha) 9%, var(--warna-pasir-terang));
+  --anatomy-top: color-mix(in srgb, var(--pk-mocha) 5%, var(--warna-pasir-terang));
+  --anatomy-shade-0: color-mix(in srgb, var(--pk-mocha) 27%, var(--pk-pasir));
+  --anatomy-shade-1: color-mix(in srgb, var(--pk-mocha) 21%, var(--pk-pasir));
+  --anatomy-shade-2: color-mix(in srgb, var(--pk-mocha) 16%, var(--pk-pasir));
+  --anatomy-shade-3: color-mix(in srgb, var(--pk-mocha) 11%, var(--pk-pasir));
+}
+.pk-karton > .iso-edge {
+  stroke: var(--anatomy-lit);
+  stroke-width: 0.85px;
+}
+.pk-selotip > .iso-fill,
+.pk-selotip > .iso-top,
+.pk-selotip > .iso-shade {
+  fill: color-mix(in srgb, var(--pk-mocha) 3%, var(--warna-pasir-terang));
+}
+.pk-paket .iso-solid:not(.pk-karton) > .iso-top {
+  fill: var(--warna-pasir-terang);
+}
+.pk-stiker > .iso-fill,
+.pk-stiker > .iso-top,
+.pk-stiker > .iso-shade {
+  fill: var(--warna-pink);
+}
+.pk-stiker > .iso-edge {
+  stroke: color-mix(in srgb, var(--warna-pink) 55%, var(--pk-mocha));
+}
+.pk-nomor text {
+  fill: var(--teks-di-aksen);
+  stroke: none;
+  font-weight: 600;
+}
+
+/* Lampu stasiun: menyala pink di stasiun aktif */
+.pk-lampu .iso-fill,
+.pk-lampu .iso-top,
+.pk-lampu .iso-shade {
+  transition: fill 0.35s ease;
+}
+.pelacak[data-aktif="0"] .pk-lampu[data-lampu="0"] :is(.iso-fill, .iso-shade),
+.pelacak[data-aktif="1"] .pk-lampu[data-lampu="1"] :is(.iso-fill, .iso-shade),
+.pelacak[data-aktif="2"] .pk-lampu[data-lampu="2"] :is(.iso-fill, .iso-shade) {
+  fill: var(--warna-pink);
+}
+.pelacak[data-aktif="0"] .pk-lampu[data-lampu="0"] .iso-top,
+.pelacak[data-aktif="1"] .pk-lampu[data-lampu="1"] .iso-top,
+.pelacak[data-aktif="2"] .pk-lampu[data-lampu="2"] .iso-top {
+  fill: color-mix(in srgb, var(--warna-pink) 60%, var(--warna-pasir-terang));
+}
+
+/* Laser gerbang: ke sabuk saat kosong, ke atas paket saat paket di gerbang */
+.pk-laser--paket {
+  display: none;
+}
+.pelacak[data-status="Dikirim"][data-tiba="1"] .pk-laser--paket {
+  display: inline;
+  animation: pk-pindai 1.6s ease-in-out infinite;
+}
+.pelacak[data-status="Dikirim"][data-tiba="1"] .pk-laser--sabuk {
+  display: none;
+}
+@keyframes pk-pindai {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Centang (Selesai) & silang (Dibatalkan) */
+.pk-centang,
+.pk-silang {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pelacak[data-status="Selesai"][data-tiba="1"] .pk-centang,
+.pelacak[data-status="Dibatalkan"][data-tiba="1"] .pk-silang {
+  opacity: 1;
+}
+.pk-tinta > :is(.iso-fill, .iso-top, .iso-shade) {
+  fill: var(--pk-mocha);
+}
+.pk-silang-isi > :is(.iso-fill, .iso-top, .iso-shade) {
+  fill: var(--warna-pink);
+}
+.pk-silang-isi > .iso-edge {
+  stroke: color-mix(in srgb, var(--warna-pink) 55%, var(--pk-mocha));
+}
+
+/* Teks status (juga terbaca tanpa gambar) */
+.pelacak__tahap {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-teks);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teks-redup);
+}
+.pelacak__tahap li + li::before {
+  content: "→";
+  margin-right: 6px;
+}
+.pelacak__tahap li[aria-current="step"] {
+  color: var(--teks);
+  font-weight: 700;
+}
+.pelacak__readout {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  margin: 0;
+  font-family: var(--font-teks);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teks);
+}
+
+.pelacak--ringkas .pelacak__plat {
+  padding: 6px 6px 26px;
+}
+.pelacak--ringkas .pelacak__readout {
+  right: 10px;
+  bottom: 6px;
+}
+
+@media (max-width: 809px) {
+  .pelacak__plat {
+    padding: 36px 2px 58px;
+    overflow: hidden;
+  }
+  .pelacak__kanvas {
+    margin: 0 -6%;
+  }
+  .pelacak .iso-plate-corners {
+    inset: 14px 12px;
+  }
+  .pelacak__tahap {
+    left: 12px;
+    bottom: 34px;
+    font-size: 10px;
+  }
+  .pelacak__readout {
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelacak *,
+  .pelacak *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

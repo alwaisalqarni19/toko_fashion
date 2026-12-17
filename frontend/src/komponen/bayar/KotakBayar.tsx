@@ -33,9 +33,9 @@ export function LencanaBayar({ status }: { status: StatusBayar }) {
   return <span className={`lencana-bayar lencana-bayar--${status}`}>{LABEL_BAYAR[status]}</span>;
 }
 
-type Props = { status: StatusBayar; onBayar: () => void; onGantiMetode?: () => void };
+type Props = { status: StatusBayar; onBayar: () => void; onGantiMetode?: () => void; onBatal?: () => void };
 
-export default function KotakBayar({ status, onBayar, onGantiMetode }: Props) {
+export default function KotakBayar({ status, onBayar, onGantiMetode, onBatal }: Props) {
   if (status === "manual") return null;
   return (
     <div className={`kotak-bayar kotak-bayar--${status}`} role="status">
@@ -48,6 +48,7 @@ export default function KotakBayar({ status, onBayar, onGantiMetode }: Props) {
           <div className="kotak-bayar__aksi">
             <button type="button" className="tombol-pink" onClick={onBayar}>Bayar sekarang</button>
             {onGantiMetode && <button type="button" className="tombol-garis" onClick={onGantiMetode}>Pilih metode bayar lain</button>}
+            {onBatal && <button type="button" className="tombol-garis" onClick={onBatal}>Batalkan pesanan</button>}
           </div>
         </>
       )}

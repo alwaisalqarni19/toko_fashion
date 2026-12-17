@@ -8,6 +8,7 @@ import PelacakPesanan, { keStatusPelacak } from "../komponen/PelacakPesanan";
 import { bacaPesananCheckout, statusPesanan, statusBayar } from "../data/pesanan";
 import KotakBayar, { bukaPembayaran, gantiPembayaran } from "../komponen/bayar/KotakBayar";
 import { sinkronBayar } from "../layanan/pembayaranApi";
+import { batalkanPesananSaya } from "../layanan/pesananApi";
 import "./Halaman.css";
 
 // Halaman "Pesanan Berhasil". Data pesanan dikirim dari Checkout lewat state navigasi (tidak disimpan di server).
@@ -24,6 +25,28 @@ export default function PesananBerhasil() {
   const status = tersimpan ? keStatusPelacak(statusPesanan(tersimpan)) : "Diproses";
   const bayar = tersimpan ? statusBayar(tersimpan) : "manual";
   const sudahBuka = useRef(false);
+
+  // Pembeli membatalkan sendiri selagi pembayaran masih menunggu: tanya dulu, lalu server membatalkan
+  // pesanan, menutup transaksi Midtrans yang menggantung, dan mengembalikan stok.
+  const [tanyaBatal, setTanyaBatal] = useState(false);
+  const [membatalkan, setMembatalkan] = useState(false);
+  const [dibatalkan, setDibatalkan] = useState(false);
+  const [galatBatal, setGalatBatal] = useState("");
+  async function batalkan() {
+    if (!pesanan) return;
+    setMembatalkan(true);
+    setGalatBatal("");
+    try {
+      await batalkanPesananSaya(pesanan.nomor);
+      setDibatalkan(true);
+      segarkan();
+    } catch (e) {
+      setGalatBatal((e as Error).message);
+    } finally {
+      setMembatalkan(false);
+      setTanyaBatal(false);
+    }
+  }
 
   // Pembayaran online: cek status (kedaluwarsa?) lalu buka jendela sekali, tepat setelah Checkout
   useEffect(() => {
@@ -55,7 +78,38 @@ export default function PesananBerhasil() {
 
             {/* Ilustrasi status: paket di konveyor */}
             <PelacakPesanan status={status} nomor={pesanan.nomor} />
-            <KotakBayar status={bayar} onBayar={() => bukaPembayaran(pesanan.nomor, segarkan)} onGantiMetode={() => gantiPembayaran(pesanan.nomor, segarkan)} />
+            {dibatalkan ? (
+              <div className="kotak-bayar kotak-bayar--gagal" role="status">
+                <div>
+                  <p className="kotak-bayar__judul">Pesanan dibatalkan</p>
+                  <p className="kotak-bayar__teks">Stok sudah dikembalikan. Kamu bisa pesan lagi kapan saja.</p>
+                </div>
+              </div>
+            ) : (
+              <>
+                <KotakBayar
+                  status={bayar}
+                  onBayar={() => bukaPembayaran(pesanan.nomor, segarkan)}
+                  onGantiMetode={() => gantiPembayaran(pesanan.nomor, segarkan)}
+                  onBatal={() => setTanyaBatal(true)}
+                />
+                {bayar === "menunggu" && tanyaBatal && (
+                  <div className="kotak-bayar kotak-bayar--menunggu" role="alertdialog" aria-label="Konfirmasi pembatalan">
+                    <div>
+                      <p className="kotak-bayar__judul">Batalkan pesanan ini?</p>
+                      <p className="kotak-bayar__teks">Stok dikembalikan dan transaksi pembayarannya ditutup.</p>
+                    </div>
+                    <div className="kotak-bayar__aksi">
+                      <button type="button" className="tombol-pink" disabled={membatalkan} onClick={batalkan}>
+                        {membatalkan ? "Membatalkan…" : "Ya, batalkan"}
+                      </button>
+                      <button type="button" className="tombol-garis" disabled={membatalkan} onClick={() => setTanyaBatal(false)}>Tidak</button>
+                    </div>
+                  </div>
+                )}
+                {galatBatal && <p className="form__info" role="alert">{galatBatal}</p>}
+              </>
+            )}
 
             <div className="kartu ringkasan">
               <p className="halaman__label">Yang kamu pesan</p>

@@ -229,7 +229,7 @@ export function Masuk() {
         </div>
         <IsianSandi id="m-sandi" label="Kata sandi" nilai={sandi} ubah={setSandi} salah={salah.sandi} autoComplete="current-password" />
         <p className="akun__lupa"><Link to={`/lupa-sandi?ke=${encodeURIComponent(ke)}`}>Lupa kata sandi?</Link></p>
-        <button type="submit" className="tombol-pink" disabled={proses}>{proses ? "Memeriksa…" : "Masuk"}</button>
+        <button type="submit" className="tombol-pink" disabled={proses || !email.trim() || !sandi}>{proses ? "Memeriksa…" : "Masuk"}</button>
       </form>
       <TombolGoogle
         mode="signin_with"
@@ -298,7 +298,7 @@ export function Daftar() {
         </div>
         <IsianSandi id="d-sandi" label="Kata sandi" nilai={sandi} ubah={setSandi} salah={salah.sandi} autoComplete="new-password" petunjuk="Minimal 8 karakter, campuran huruf dan angka." />
         <IsianSandi id="d-ulang" label="Ulangi kata sandi" nilai={ulang} ubah={setUlang} salah={salah.ulang} autoComplete="new-password" />
-        <button type="submit" className="tombol-pink" disabled={proses}>{proses ? "Membuat akun…" : "Buat akun"}</button>
+        <button type="submit" className="tombol-pink" disabled={proses || !nama.trim() || !email.trim() || !sandi || !ulang}>{proses ? "Membuat akun…" : "Buat akun"}</button>
       </form>
       <TombolGoogle
         mode="signup_with"

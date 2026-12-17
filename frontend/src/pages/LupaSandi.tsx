@@ -185,7 +185,7 @@ export default function LupaSandi() {
             <input id="l-email" type="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoFocus aria-invalid={!!salahEmail} aria-describedby="l-email-salah" />
             <p className="form__salah" id="l-email-salah" role="alert">{salahEmail}</p>
           </div>
-          <button type="submit" className="tombol-pink" disabled={proses}>{proses ? "Mengirim…" : "Kirim kode"}</button>
+          <button type="submit" className="tombol-pink" disabled={proses || !email.trim()}>{proses ? "Mengirim…" : "Kirim kode"}</button>
         </form>
       )}
 
@@ -246,7 +246,7 @@ export default function LupaSandi() {
           {salahSandi.umum && <p className="akun__galat" role="alert">{salahSandi.umum}</p>}
           <IsianSandi id="l-sandi" label="Kata sandi baru" nilai={sandi} ubah={setSandi} salah={salahSandi.sandi} autoComplete="new-password" petunjuk="Minimal 8 karakter, campuran huruf dan angka." />
           <IsianSandi id="l-ulang" label="Ulangi kata sandi baru" nilai={ulang} ubah={setUlang} salah={salahSandi.ulang} autoComplete="new-password" />
-          <button type="submit" className="tombol-pink" disabled={proses}>{proses ? "Menyimpan…" : "Simpan kata sandi"}</button>
+          <button type="submit" className="tombol-pink" disabled={proses || !sandi || !ulang}>{proses ? "Menyimpan…" : "Simpan kata sandi"}</button>
         </form>
       )}
 

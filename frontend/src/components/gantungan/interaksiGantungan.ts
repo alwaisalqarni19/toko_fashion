@@ -394,6 +394,13 @@ export function pasangGantungan(section: HTMLElement, laci: HTMLElement, opsi: O
     document.documentElement.style.overflow = qvOpen || cartOpen ? "hidden" : "";
   }
 
+  // Setelah animasi terbang selesai, browser kadang tidak menggambar ulang foto di quick-view (area kosong
+  // padahal gayanya benar). Mengubah gaya lapisan itu memaksa gambar ulang.
+  function segarkanLapisanQv() {
+    qvImg.style.zIndex = "2";
+    requestAnimationFrame(() => { qvImg.style.zIndex = "3"; });
+  }
+
   function openQuickView(idx: number) {
     if (addingToCart) return;
     if (cartOpen) setCartOpen(false);
@@ -429,6 +436,7 @@ export function pasangGantungan(section: HTMLElement, laci: HTMLElement, opsi: O
     qvImg.classList.remove("show-back");
     qvImg.style.opacity = "";
     qvImg.style.transform = "";
+    qvImg.style.zIndex = "";
 
     // FLIP: catat posisi baju kecil di rel, lalu terbangkan ke posisi besar
     const ref = pieceRefs[idx];
@@ -465,6 +473,7 @@ export function pasangGantungan(section: HTMLElement, laci: HTMLElement, opsi: O
       qvImg.style.opacity = "";
       qvEl.classList.remove("is-animating");
       qvAnim = null;
+      segarkanLapisanQv();
     };
   }
 

@@ -18,7 +18,7 @@ import "./Halaman.css";
 // "Pembayaran online" (simulasi ala Midtrans Snap, lihat layanan/pembayaranApi.ts) hanya untuk yang sudah masuk akun
 
 export const METODE_ONLINE = "Pembayaran online";
-const METODE = ["Transfer bank", "E-wallet", "Bayar di tempat (COD)", METODE_ONLINE];
+const METODE = ["E-wallet", "Bayar di tempat (COD)", METODE_ONLINE];
 
 export type DataPesanan = {
   tersimpan?: boolean; // true = masuk riwayat "Pesanan saya"

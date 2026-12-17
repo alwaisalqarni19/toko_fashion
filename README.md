@@ -1,90 +1,166 @@
-# AISANCE — Toko Fashion (Front End + Backend)
+# AISANCE — Website E-Commerce Toko Fashion
 
-Project akhir website toko fashion. **Front end:** Vite + React + TypeScript, GSAP, React Router. **Backend:** Express 5 + Supabase (PostgreSQL).
-Panduan lengkap: `PANDUAN.md`.
+**AISANCE** adalah aplikasi web e-commerce toko fashion full-stack untuk busana sehari-hari wanita dan pria (*daily wear*). Proyek ini mencakup etalase toko interaktif dengan animasi modern, fitur *Mix & Match* outfit, sistem checkout dengan peta dan pembayaran online, asisten belanja AI, serta panel admin lengkap yang terhubung ke REST API dan database PostgreSQL.
 
-## Struktur
-```
+## Teknologi yang Digunakan
+
+- **Frontend:** React 19, TypeScript, Vite 8, React Router 7, GSAP, Leaflet (OpenStreetMap), `@fontsource` (Bebas Neue, Inter, Pacifico)
+- **Backend:** Node.js, Express 5, Supabase (PostgreSQL & Storage), JWT (`jsonwebtoken`), `bcryptjs`, Helmet, `express-rate-limit`
+- **Integrasi Layanan:** Midtrans Snap (Sandbox), Google Identity Services (OAuth), Nodemailer (Gmail OTP), Google Gemini API (Chatbot)
+
+## Struktur Proyek
+
+```text
 toko_fashion/
-├─ frontend/   React + Vite + TS (tampilan toko & panel admin)
-├─ backend/    Express API + SQL database (backend/database/*.sql)
-└─ PANDUAN.md  langkah setup dari nol
+├─ frontend/          # Aplikasi React + Vite + TypeScript (toko & panel admin)
+├─ backend/           # Express REST API + skrip SQL database (backend/database/*.sql)
+├─ docs/screenshots/  # Dokumentasi screenshot tampilan website
+├─ desain/            # Aset sumber logo AISANCE
+├─ PANDUAN.md         # Panduan setup mendalam dan checklist pengujian
+└─ README.md          # Dokumentasi utama proyek
 ```
 
-## Menjalankan (dua terminal)
+---
+
+## Fitur-Fitur Utama
+
+### 1. Etalase & Pengalaman Belanja Interaktif
+- **Beranda Interaktif:** Menampilkan *Hero* dengan tampilan *Look* melingkar/grid, *Gantungan Wanita & Pria*, *Intro Pria*, *Rel Streetwear*, *Roda Sepatu*, *Rel Tas*, *Kacamata*, *Rating Tertinggi*, dan *Cerita* (*story* video ala Instagram).
+- **Katalog & Pencarian Lengkap (`/koleksi`):** 88 produk bawaan di 7 rak (`Lookbook`, `Wanita`, `Pria`, `Streetwear`, `Sepatu`, `Tas`, `Kacamata`) dengan filter kategori, rentang harga, ukuran, dan pengurutan.
+- **Detail Produk (`/produk/:id`):** Galeri gambar, informasi harga & stok per ukuran, panduan ukuran, serta daftar ulasan pembeli.
+- **Mix & Match Outfit Builder (`/mix-match`):** Pengguna dapat memadupadankan atasan, luaran, bawahan, sepatu, dan aksesori secara langsung di papan outfit.
+- **Favorit & Keranjang:** Menyimpan produk favorit (tersinkronisasi ke akun saat login) dan mengelola keranjang belanja dengan validasi stok.
+- **Chatbot Asisten Belanja AI:** Asisten virtual berbasis Gemini API di backend yang menjawab pertanyaan pengguna berdasarkan katalog produk asli (dilengkapi pembatasan laju/*rate limit*).
+
+### 2. Akun, Checkout & Pembayaran
+- **Autentikasi Lengkap:** Daftar dan masuk menggunakan email & kata sandi (JWT), **Login dengan Google**, serta **Lupa Sandi dengan OTP Gmail**.
+- **Checkout dengan Peta Interaktif:** Penentuan alamat pengiriman menggunakan peta **Leaflet + OpenStreetMap** (cari alamat, deteksi lokasi saat ini, geser pin) dan **buku alamat** tersimpan per akun.
+- **Pembayaran Midtrans Snap & COD:** Mendukung metode *Cash on Delivery* (COD) dan pembayaran online Midtrans Sandbox (kartu & Virtual Account), ganti metode bayar, serta sinkronisasi status otomatis dari server.
+- **Pelacak & Riwayat Pesanan (`/pesanan-saya`):** Dilengkapi ilustrasi **Pelacak Pesanan Isometrik** (`Diproses` → `Dikirim` → `Selesai`), tautan titik lokasi di Maps, serta fitur **batal pesanan** oleh pembeli (untuk pesanan belum lunas atau maksimal 15 menit setelah lunas).
+- **Ulasan & Rating Terverifikasi:** Pembeli dengan pesanan berstatus `Selesai` dapat memberikan rating bintang dan ulasan (1 ulasan per produk per pesanan).
+
+### 3. Panel Admin (`/admin`) & Keamanan
+- **Panel Admin Lengkap:** Dasbor ringkasan, manajemen produk (CRUD + unggah foto ke Supabase Storage), manajemen pesanan dan pembaruan status, daftar pelanggan, pesan kontak, moderasi ulasan, pengaturan *Look*, dan pengaturan toko (hanya untuk akun dengan `role = admin`).
+- **Keamanan:** Hash kata sandi menggunakan `bcryptjs`, *Row Level Security* (RLS) di seluruh tabel Supabase, proteksi header dengan `helmet`, *rate limiting*, dan verifikasi *signature* SHA-512 pada webhook notifikasi Midtrans.
+
+---
+
+## Cara Menjalankan Website (Setup)
+
+### Prasyarat
+- **Node.js** (disarankan v18 atau lebih baru) dan **npm**
+- Akun **Supabase** (untuk database PostgreSQL & Storage)
+- *(Opsional untuk fitur penuh)* Akun **Midtrans Sandbox**, **Google Cloud** (OAuth Client ID), **Gmail App Password** (OTP), dan **Google AI Studio** (Gemini API Key)
+
+### 1. Clone Repositori
+```bash
+git clone https://github.com/alwaisalqarni19/toko_fashion.git
+cd toko_fashion
 ```
-# Terminal 1 — backend (http://localhost:3000)
+
+### 2. Setup Database (Supabase)
+1. Buka **SQL Editor** di dashboard Supabase dan jalankan skrip pada `backend/database/` secara berurutan:
+   - `02-lanjutan.sql`
+   - `03-seed-produk.sql`
+   - `04-perbaikan-pesanan.sql`
+   - `05-alamat-pengiriman.sql`
+2. Buka menu **Storage** di Supabase, buat bucket baru bernama `produk` dan centang opsi **Public** (untuk menyimpan foto produk yang diunggah admin).
+3. Untuk menjadikan akun sebagai admin, daftar terlebih dahulu melalui website lalu jalankan query berikut di SQL Editor:
+   ```sql
+   UPDATE users SET role = 'admin' WHERE email = 'emailmu@gmail.com';
+   ```
+
+### 3. Konfigurasi Environment Variables (`.env`)
+Salin file `.env.example` menjadi `.env` pada masing-masing folder (`backend/` dan `frontend/`), lalu isi nilainya:
+
+- **`backend/.env`** (salin dari `backend/.env.example`):
+  | Variabel | Keterangan |
+  |---|---|
+  | `PORT` | Port backend (default `3000`) |
+  | `FRONTEND_URL` | Asal URL frontend, misal `http://localhost:5173` |
+  | `SUPABASE_URL`, `SUPABASE_KEY` | URL project & **`service_role` key** dari Supabase (bukan `anon` key) |
+  | `JWT_SECRET` | String acak minimal 32 karakter |
+  | `GOOGLE_CLIENT_ID` | Client ID OAuth dari Google Cloud Console |
+  | `GMAIL_USER`, `GMAIL_APP_PASSWORD` | Akun Gmail & App Password untuk pengiriman OTP |
+  | `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY` | Access Keys Midtrans Sandbox (`MIDTRANS_IS_PRODUCTION=false`) |
+  | `GEMINI_API_KEY`, `GEMINI_MODEL` | API Key dari Google AI Studio untuk fitur chatbot |
+
+- **`frontend/.env`** (salin dari `frontend/.env.example`):
+  | Variabel | Keterangan |
+  |---|---|
+  | `VITE_API_URL` | Alamat backend (default `http://localhost:3000`, dipakai saat build produksi) |
+  | `VITE_GOOGLE_CLIENT_ID` | Harus sama dengan `GOOGLE_CLIENT_ID` di backend |
+
+> **Catatan:** Jangan pernah melakukan *commit* file `.env` atau membagikan kunci rahasia ke repositori.
+
+### 4. Instalasi & Menjalankan Secara Lokal
+Jalankan backend dan frontend di **dua terminal terpisah**:
+
+**Terminal 1 — Backend (`http://localhost:3000`):**
+```bash
 cd backend
 npm install
 npm run dev
+```
 
-# Terminal 2 — front end (http://localhost:5173)
+**Terminal 2 — Frontend (`http://localhost:5173`):**
+```bash
 cd frontend
 npm install
 npm run dev
 ```
-Saat `npm run dev`, front end meneruskan `/api` ke `http://localhost:3000` lewat proxy (`vite.config.ts`).
+Saat mode pengembangan (`npm run dev`), frontend otomatis meneruskan permintaan `/api` ke `http://localhost:3000` melalui proxy di `frontend/vite.config.ts`. Jika backend belum dijalankan, katalog produk di frontend tetap dapat dibuka menggunakan data cadangan lokal (`seed-produk.json`).
 
-## Pengaturan rahasia (`.env`, TIDAK ikut git)
-Salin `.env.example` menjadi `.env` di tiap folder, lalu isi sendiri nilainya.
-- `backend/.env`: `SUPABASE_URL`, `SUPABASE_KEY`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `GEMINI_API_KEY`, dst.
-- `frontend/.env`: `VITE_API_URL` (hanya dipakai saat build produksi) dan `VITE_GOOGLE_CLIENT_ID` (harus sama dengan `GOOGLE_CLIENT_ID` di backend).
-- Jangan menaruh kunci di chat, kode, atau commit. Kunci yang pernah bocor harus diganti.
-
-## Database
-Jalankan berurutan di Supabase SQL Editor: file di `backend/database/` (`02-lanjutan.sql`, `03-seed-produk.sql`, `04-perbaikan-pesanan.sql`, `05-alamat-pengiriman.sql`). Detail dan kolom tambahan ada di `PANDUAN.md`.
-
-## Fitur
-- **Toko:** katalog 88 produk, look di Beranda, Mix & Match, favorit, keranjang, ulasan & rating, chatbot asisten (Gemini lewat backend).
-- **Akun:** daftar & masuk (JWT), **login Google**, **lupa sandi dengan OTP Gmail** (akun admin tidak dikirimi OTP).
-- **Checkout:** alamat dengan **peta (Leaflet + OpenStreetMap)**: cari alamat, lokasi saya, geser pin, **buku alamat** tersimpan per akun.
-- **Pembayaran:** Midtrans Snap (Sandbox): kartu dan virtual account, **ganti metode bayar**, status disinkronkan dari server.
-- **Pesanan:** riwayat di `/pesanan-saya`, pelacak paket, **batal pesanan** oleh pembeli (belum lunas, atau lunas dalam 15 menit setelah bayar, dengan hitung mundur), tautan "Lihat titik di Maps".
-- **Admin (`/admin`):** dasbor, produk (unggah foto ke Supabase Storage), pesanan, pelanggan, pesan kontak, ulasan, look, pengaturan. Hanya akun dengan `role = admin` di database.
-- **Keamanan:** hash kata sandi bcrypt, RLS di semua tabel (hanya backend yang mengakses lewat service key), pembatas laju (rate limit), webhook Midtrans diverifikasi signature SHA-512.
-
-## Tes
-```
+### 5. Pengujian & Build Produksi
+```bash
+# Uji validasi & keamanan backend (21 tes ringan tanpa database)
 cd backend
-npm test                # 21 tes ringan (tanpa database)
-npm run test:integrasi  # tes lengkap ke database; jalankan server dulu di terminal lain
+npm test
+
+# Uji integrasi lengkap (pastikan server backend sudah berjalan)
+npm run test:integrasi
+
+# Build produksi frontend (hasil di frontend/dist/)
 cd ../frontend
-npm run build           # tsc --noEmit + vite build
+npm run build
 ```
+Panduan konfigurasi lanjutan, deployment, dan checklist pengujian manual tersedia di [`PANDUAN.md`](PANDUAN.md).
 
-## Build & deploy
-`npm run build` di `frontend` menghasilkan `dist/` (siap Netlify, `public/_redirects` sudah ada). Saat deploy, isi `VITE_API_URL` dengan alamat backend yang sudah online, dan daftarkan alamat situs di Google Cloud (Authorized JavaScript origins) serta URL webhook di dashboard Midtrans (`/api/pembayaran/notifikasi`).
+---
 
-## Catatan gambar sementara
-- **Foto sepatu** (`src/assets/img/sepatu/`) diambil dari zip toko referensi. Sepatunya bermerek dan fotonya milik pihak lain; tulisan merek kecil sudah dihapus dan 4 foto adalah varian warna rekayasa. **Ganti dengan foto milik sendiri sebelum situs dipublikasikan di luar keperluan tugas.** Cukup timpa file dengan nama yang sama, atau ubah path di `src/data/produk.ts`.
-- **Foto baju Rel Streetwear** (`src/assets/img/streetwear/`) juga dari zip toko referensi, dipakai apa adanya. Ganti dengan foto milik sendiri sebelum situs dipakai di luar keperluan tugas.
-- **Foto tas** (`src/assets/img/tas/`) juga dari zip toko referensi, dipakai apa adanya. Ganti sebelum situs dipakai di luar keperluan tugas.
-- Foto model & produk section Intro Pria (`src/assets/img/pria/foto-look-*`, `produk-*`) juga dari referensi dan sebagian bermerek; perlakukan sama.
+## Screenshot Tampilan Website
 
-## Cerita (story ala Instagram)
-- Section paling akhir di Beranda (`src/komponen/cerita/`), menu **CERITA** di navbar. Data di `src/data/cerita.ts`.
-- Video & sampul di `public/video/` (folder awal bernama `vidio`, diganti `video`). Tiga cerita: Koleksi Baru (9:16), Lookbook (4:5), Koleksi Pria (9:16). Total ±4,9 MB; ikut ke `dist/video/` apa adanya.
-- **Video tidak dimuat sebelum lingkaran ditekan** (di barisan hanya ada gambar sampul). Penampil: ketuk kiri/kanan, tahan = jeda, geser ke bawah = tutup; keyboard ← → Spasi Esc; fokus dikunci di dialog dan kembali ke lingkaran saat ditutup; tombol bisu; ajakan "Belanja sekarang" ke `/koleksi`.
-- Status "sudah dilihat" disimpan di `localStorage` kunci `cerita-dilihat`.
-- Teks "AISANCE" menempel di dalam video. Kalau brand berganti, videonya perlu dibuat ulang; nama di kepala penampil dibaca dari `src/data/toko.ts`.
+### 1. Halaman Beranda (`/`)
+Tampilan *Hero* utama AISANCE dengan navigasi lengkap, mode tampilan *Look* (Lingkar/Grid), serta tombol asisten chatbot.
+![Beranda AISANCE](docs/screenshots/beranda.png)
 
-## Logo AISANCE
-- SVG yang dipakai situs ada di `public/logo/`. Bahan sumber (`logo-aisance.zip`, `pratinjau-logo.png`, `PANDUAN-LOGO.md`) disimpan di `desain/logo/`, di luar `public/`, supaya tidak ikut ke `dist/`. Dipanggil lewat komponen `src/components/Logo.tsx` (alt selalu `NAMA_TOKO`).
-- Navbar: `logo-horizontal-mocha` (tinggi 44px; 36px di HP dan di layar 1180–1365px supaya menu muat). Footer: `logo-utama-sand`. Masuk, Daftar, 404, Pesanan Berhasil: `logo-utama-mocha` di atas judul.
-- Admin: sidebar `ikon-sand`; kop atas `logo-horizontal` mocha/sand mengikuti tema (di HP < 560px cukup monogram).
-- Favicon: `favicon.svg`, `favicon-32.png`, dan `favicon-180.png` (apple-touch-icon) di `public/`.
+### 2. Halaman Katalog Koleksi (`/koleksi`)
+Menampilkan 88 produk dari 7 rak dengan kolom pencarian serta filter berdasarkan kategori, harga, ukuran, dan urutan.
+![Katalog Koleksi AISANCE](docs/screenshots/koleksi.png)
 
-## Pelacak Pesanan
-- Ilustrasi isometrik: paket di atas konveyor berpindah ke stasiun sesuai status (meja kemas → gerbang pemindai → rak penerima). Komponen `src/komponen/PelacakPesanan.tsx`, gambar di `src/komponen/pelacak/`.
-- Dipakai di **Pesanan berhasil**, **Pesanan saya** (dipasang saat rincian pesanan pertama kali dibuka), dan **admin › detail pesanan** (paket bergerak saat status diubah, tanpa muat ulang).
-- Props: `status` (`"Diproses" | "Dikirim" | "Selesai" | "Dibatalkan"`; ubah dari data pesanan dengan `keStatusPelacak`), `nomor?` (tertulis di stiker paket), `ringkas?` (tanpa pojok judul dan daftar tahap), `berhentiDi?` (stasiun tempat paket berhenti saat dibatalkan, `"Diproses"` atau `"Dikirim"`).
-- Aksesibel (`role="img"` + label, status juga berupa teks), mengikuti *prefers-reduced-motion*, dan berhenti bergerak saat tidak terlihat.
-- `iso-kit.ts` dan `iso.css` adalah kit ilustrasi isometrik berlisensi MIT.
+### 3. Halaman Detail Produk (`/produk/:id`)
+Menampilkan foto produk, harga, pilihan ukuran beserta panduan ukuran, pengaturan jumlah, serta tombol tambah ke keranjang dan favorit.
+![Detail Produk AISANCE](docs/screenshots/detail-produk.png)
 
-## Ulasan & Rating
-- **Siapa yang boleh mengulas:** hanya pembeli yang masuk akun dan punya pesanan berstatus **Selesai** yang memuat produk itu. Satu ulasan per produk per pesanan. Pemilik bisa mengubah atau menghapus ulasannya sendiri. Belum masuk / belum membeli / pesanan belum selesai → formulir diganti teks singkat yang menjelaskan alasannya.
-- **Detail Produk:** rating kecil di bawah harga (tautan ke ulasan), ringkasan (rata-rata, jumlah ulasan, batang sebaran 5 sampai 1), formulir (input bintang berupa radio group: Tab lalu panah kiri/kanan), dan daftar ulasan terbaru dulu. Komponen di `src/komponen/ulasan/`.
-- **Kartu produk:** bintang SVG + angka di Koleksi, "Mungkin kamu suka", Favorit, dan section Rating Tertinggi. Tidak tampil kalau produk belum punya ulasan.
-- **Beranda › Rating Tertinggi** (`src/sections/RatingTertinggi.tsx`): setelah Kacamata, sebelum Cerita. Maksimal 6 produk dengan rata-rata tertinggi, **minimal 2 ulasan**; seri → ulasan lebih banyak dulu, lalu yang diulas paling baru. Tidak ada yang memenuhi syarat → section dan pemisahnya tidak dirender, penomoran kembali ke 8 section.
-- **Admin › Ulasan** (`/admin/ulasan`): tabel produk, pengguna, bintang, komentar, tanggal; saring per bintang, cari, urutkan; hapus dengan konfirmasi (rating di toko langsung dihitung ulang).
-- **Data:** ulasan disimpan di database lewat `src/layanan/ulasanApi.ts` → `/api/ulasan` (login diperlukan untuk menulis).
+### 4. Halaman Mix & Match (`/mix-match`)
+Fitur interaktif untuk memadupadankan item atasan, luaran, bawahan, sepatu, dan aksesori pada papan outfit.
+![Mix & Match AISANCE](docs/screenshots/mix-match.png)
+
+### 5. Halaman Masuk (`/masuk`)
+Antarmuka autentikasi pengguna dengan email & kata sandi, tautan lupa sandi (OTP), dan opsi masuk dengan Google.
+![Halaman Masuk AISANCE](docs/screenshots/masuk.png)
+
+---
+
+## Catatan Teknis Tambahan
+
+<details>
+<summary>Detail arsitektur komponen & catatan aset sementara</summary>
+
+- **Catatan Gambar Sementara:** Foto pada beberapa kategori (`src/assets/img/sepatu/`, `streetwear/`, `tas/`, dan sebagian `pria/`) berasal dari referensi tugas. Ganti aset gambar tersebut dengan foto milik sendiri sebelum dipublikasikan untuk keperluan komersial di luar tugas.
+- **Cerita (`src/komponen/cerita/`):** Video & sampul berada di `frontend/public/video/` dan baru dimuat ketika lingkaran cerita diklik; status sudah dilihat disimpan di `localStorage` (`cerita-dilihat`).
+- **Logo (`src/components/Logo.tsx`):** Menggunakan aset SVG di `frontend/public/logo/`, sedangkan file sumber berada di `desain/logo/`.
+- **Pelacak Pesanan (`src/komponen/PelacakPesanan.tsx`):** Menggunakan ilustrasi konveyor isometrik (`iso-kit.ts` berlisensi MIT) yang mendukung *prefers-reduced-motion*.
+- **Ulasan (`src/komponen/ulasan/`):** Terhubung ke `/api/ulasan`; rating di kartu produk dan section *Rating Tertinggi* di Beranda (minimal 2 ulasan) dihitung langsung dari database.
+
+</details>

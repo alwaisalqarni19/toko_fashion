@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import { useAkun } from "../context/AkunContext";
 import { useKeranjang } from "../context/KeranjangContext";
 import { formatRupiah } from "../data/format";
 import { useJudul } from "../hooks/useJudul";
@@ -8,6 +9,7 @@ import "./Halaman.css";
 export default function Keranjang() {
   useJudul("Keranjang");
   const { items, jumlahBarang, ubahJumlah, hapus, sisaStok } = useKeranjang();
+  const { pengguna } = useAkun();
   const navigasi = useNavigate();
   const subtotal = items.reduce((s, i) => s + i.harga * i.jumlah, 0);
 
@@ -54,7 +56,7 @@ export default function Keranjang() {
               <div className="ringkasan__baris"><span>Subtotal ({jumlahBarang} barang)</span><span>{formatRupiah(subtotal)}</span></div>
               <div className="ringkasan__baris"><span>Ongkir</span><span>Gratis</span></div>
               <div className="ringkasan__total"><span>Total</span><strong>{formatRupiah(subtotal)}</strong></div>
-              <button type="button" className="tombol-pink" onClick={() => navigasi("/checkout")}>Lanjut ke Pembayaran</button>
+              <button type="button" className="tombol-pink" onClick={() => navigasi(pengguna ? "/checkout" : "/masuk?ke=/checkout")}>{pengguna ? "Lanjut ke Pembayaran" : "Masuk untuk Checkout"}</button>
             </aside>
           </div>
         )}

@@ -148,6 +148,27 @@ export default function Checkout() {
     navigasi("/pesanan-berhasil", { state: { ...pesanan, tersimpan: !!pengguna, bayarOnline: online } });
   }
 
+  // Tamu hanya boleh melihat-lihat: checkout wajib masuk akun
+  if (!pengguna) {
+    return (
+      <main className="halaman">
+        <div className="halaman__isi">
+          <Link to="/keranjang" className="halaman__kembali">← Kembali ke keranjang</Link>
+          <h1 className="halaman__judul">Checkout</h1>
+          <div className="kartu form">
+            <p className="form__info">
+              Masuk dulu untuk melanjutkan checkout. Tanpa akun, kamu tetap bisa melihat-lihat produk dan mengisi keranjang.
+            </p>
+            <p>
+              <Link to="/masuk?ke=/checkout" className="tombol-pink">Masuk</Link>{" "}
+              <Link to="/daftar?ke=/checkout" className="tombol-garis">Daftar</Link>
+            </p>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="halaman">
       <div className="halaman__isi">

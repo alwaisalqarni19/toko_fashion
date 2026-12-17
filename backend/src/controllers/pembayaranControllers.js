@@ -18,6 +18,14 @@ const BATAS_BATAL_SETELAH_BAYAR_MENIT = 15;
 const idMidtrans = (p) => p.midtrans_order_id || p.nomor;
 const nomorDariIdMidtrans = (orderId) => String(orderId || '').replace(/-U\d+$/, '');
 
+// Metode yang dibayar lewat Midtrans. "E-wallet" = dompet digital saja; "Pembayaran online" = bank (virtual account) dan kartu.
+const adalahOnline = (metode) => metode === 'Pembayaran online' || metode === 'E-wallet';
+function saluranBayar(metode) {
+    return metode === 'E-wallet'
+        ? ['gopay', 'shopeepay']
+        : ['credit_card', 'bca_va', 'bni_va', 'bri_va', 'permata_va', 'other_va'];
+}
+
 // Status Midtrans -> status_bayar kita
 function petakanStatus(trx) {
     const s = trx.transaction_status;
@@ -65,7 +73,7 @@ async function buatPembayaran(req, res) {
         const nomor = req.body && req.body.nomor;
         const p = nomor ? await cariPesananByNomor(nomor) : null;
         if (!p || p.user_id !== req.user.id) return galat(res, 404, 'Pesanan tidak ditemukan.');
-        if (p.metode !== 'Pembayaran online') return galat(res, 422, 'Pesanan ini tidak memakai pembayaran online.');
+        if (!adalahOnline(p.metode)) return galat(res, 422, 'Pesanan ini tidak memakai pembayaran online.');
 
         const statusSekarang = await periksaKedaluwarsa(p);
         if (statusSekarang !== 'menunggu' || p.status === 'batal') {
@@ -83,7 +91,7 @@ async function buatPembayaran(req, res) {
             transaction_details: { order_id: p.nomor, gross_amount: Number(p.total) },
             item_details: itemDetails,
             customer_details: { first_name: p.nama.slice(0, 50), email: p.user ? p.user.email : undefined, phone: p.hp },
-            enabled_payments: ['credit_card', 'bca_va', 'bni_va', 'bri_va', 'permata_va', 'other_va'],
+            enabled_payments: saluranBayar(p.metode),
             expiry: { unit: 'hours', duration: 3 }
         });
 
@@ -150,7 +158,7 @@ async function batalkanSaya(req, res) {
         if (p.status === 'batal') return galat(res, 409, 'Pesanan ini sudah dibatalkan.');
         if (p.status !== 'diproses') return galat(res, 422, 'Pesanan sudah dikirim, jadi tidak bisa dibatalkan di sini. Hubungi toko.');
 
-        const online = p.metode === 'Pembayaran online';
+        const online = adalahOnline(p.metode);
         let bayar = p.status_bayar;
         let dibayarAt = p.dibayar_at;
         if (online && SERVER_KEY && bayar === 'menunggu') {
@@ -193,7 +201,7 @@ async function gantiMetode(req, res) {
         if (!SERVER_KEY) return galat(res, 503, 'Pembayaran online belum dikonfigurasi di server.');
         const p = await cariPesananByNomor(req.params.nomor);
         if (!p || p.user_id !== req.user.id) return galat(res, 404, 'Pesanan tidak ditemukan.');
-        if (p.metode !== 'Pembayaran online') return galat(res, 422, 'Pesanan ini tidak memakai pembayaran online.');
+        if (!adalahOnline(p.metode)) return galat(res, 422, 'Pesanan ini tidak memakai pembayaran online.');
         if (p.status !== 'diproses' || p.status_bayar !== 'menunggu') {
             return galat(res, 409, 'Hanya pesanan yang masih menunggu pembayaran yang bisa ganti metode.');
         }
@@ -217,7 +225,7 @@ async function gantiMetode(req, res) {
                 id: String(i.produk_id || 'item').slice(0, 50), price: Number(i.harga), quantity: i.jumlah, name: `${i.nama} (${i.ukuran})`.slice(0, 50)
             })),
             customer_details: { first_name: p.nama.slice(0, 50), email: p.user ? p.user.email : undefined, phone: p.hp },
-            enabled_payments: ['credit_card', 'bca_va', 'bni_va', 'bri_va', 'permata_va', 'other_va'],
+            enabled_payments: saluranBayar(p.metode),
             expiry: { unit: 'hours', duration: 3 }
         });
         const { error } = await supabase.from('pesanan')

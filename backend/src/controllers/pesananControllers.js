@@ -21,12 +21,17 @@ async function buatPesanan(req, res) {
         // Hanya id, ukuran, jumlah yang dipercaya dari browser
         const items = b.items.map((i) => ({ id: String(i.id), ukuran: String(i.ukuran), jumlah: Number(i.jumlah) }));
 
+        // "E-wallet" juga dibayar lewat Midtrans. Database hanya mengenal satu jenis pembayaran online, jadi pesanan
+        // dibuat sebagai "Pembayaran online" lalu labelnya dikembalikan menjadi "E-wallet" (agar tampil benar di mana-mana).
+        const ewallet = String(b.metode) === 'E-wallet';
+        if (ewallet && !req.user) return galat(res, 403, 'Pembayaran e-wallet hanya untuk akun yang sudah masuk.');
+
         const { data, error } = await supabase.rpc('buat_pesanan', {
             p_user_id: req.user ? req.user.id : null,
             p_nama: String(b.nama).trim().slice(0, 100),
             p_alamat: String(b.alamat).trim().slice(0, 500),
             p_hp: bersihHp(b.hp),
-            p_metode: String(b.metode),
+            p_metode: ewallet ? 'Pembayaran online' : String(b.metode),
             p_items: items,
             p_lat: adaTitik ? lat : null,
             p_lng: adaTitik ? lng : null
@@ -34,6 +39,10 @@ async function buatPesanan(req, res) {
         if (error) throw error;
 
         const baris = Array.isArray(data) ? data[0] : data;
+        if (ewallet) {
+            const u = await supabase.from('pesanan').update({ metode: 'E-wallet' }).eq('nomor', baris.nomor);
+            if (u.error) throw u.error;
+        }
         const lengkap = await cariPesananByNomor(baris.nomor);
         res.status(201).json({ success: true, pesan: 'Pesanan dibuat.', data: bentukPesanan(lengkap) });
     } catch (err) {

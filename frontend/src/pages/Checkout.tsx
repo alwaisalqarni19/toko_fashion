@@ -18,7 +18,10 @@ import "./Halaman.css";
 // "Pembayaran online" (simulasi ala Midtrans Snap, lihat layanan/pembayaranApi.ts) hanya untuk yang sudah masuk akun
 
 export const METODE_ONLINE = "Pembayaran online";
-const METODE = ["E-wallet", "Bayar di tempat (COD)", METODE_ONLINE];
+export const METODE_EWALLET = "E-wallet";
+const METODE = ["Bayar di tempat (COD)", METODE_EWALLET, METODE_ONLINE];
+// E-wallet dan Pembayaran online sama-sama lewat Midtrans, jadi wajib masuk akun
+const butuhAkun = (m: string) => m === METODE_ONLINE || m === METODE_EWALLET;
 
 export type DataPesanan = {
   tersimpan?: boolean; // true = masuk riwayat "Pesanan saya"
@@ -120,7 +123,7 @@ export default function Checkout() {
       return;
     }
 
-    const online = metode === METODE_ONLINE && !!pengguna;
+    const online = butuhAkun(metode) && !!pengguna;
     setMembuat(true);
     setGalatStok("");
     let dibuat;
@@ -327,7 +330,7 @@ export default function Checkout() {
               <legend className="form__legend">Metode pembayaran</legend>
               <div className="form__metode" role="radiogroup" aria-label="Metode pembayaran">
                 {METODE.map((m) => {
-                  const terkunci = m === METODE_ONLINE && !pengguna;
+                  const terkunci = butuhAkun(m) && !pengguna;
                   return (
                     <button
                       key={m}
@@ -336,7 +339,7 @@ export default function Checkout() {
                       className="pil-pilih"
                       aria-checked={metode === m}
                       aria-disabled={terkunci || undefined}
-                      aria-describedby={m === METODE_ONLINE ? "co-online-ket" : undefined}
+                      aria-describedby={butuhAkun(m) ? "co-online-ket" : undefined}
                       data-terkunci={terkunci || undefined}
                       onClick={() => !terkunci && setMetode(m)}
                     >
@@ -347,17 +350,21 @@ export default function Checkout() {
               </div>
               {pengguna ? (
                 <p className="form__catatan" id="co-online-ket" style={{ marginTop: 8 }}>
-                  Pembayaran online: QRIS, virtual account, e-wallet, atau kartu. Jendela pembayaran langsung terbuka setelah pesanan dibuat.
+                  {metode === METODE_EWALLET
+                    ? "E-wallet: bayar lewat GoPay atau ShopeePay. Jendela pembayaran langsung terbuka setelah pesanan dibuat."
+                    : metode === METODE_ONLINE
+                      ? "Pembayaran online: transfer bank lewat virtual account (BCA, BNI, BRI, Permata) atau kartu. Jendela pembayaran langsung terbuka setelah pesanan dibuat."
+                      : "Bayar di tempat (COD): bayar tunai saat pesanan sampai."}
                 </p>
               ) : (
                 <p className="form__info" id="co-online-ket" style={{ marginTop: 10 }}>
-                  Mau bayar online (QRIS, virtual account, e-wallet, kartu)? <Link to="/masuk?ke=/checkout">Masuk</Link> atau{" "}
+                  Mau bayar lewat e-wallet atau bank? <Link to="/masuk?ke=/checkout">Masuk</Link> atau{" "}
                   <Link to="/daftar?ke=/checkout">daftar</Link> dulu, ya. Metode lain tetap bisa dipakai tanpa akun.
                 </p>
               )}
             </fieldset>
             <p className="form__catatan">
-              Pembayaran online diproses aman lewat Midtrans (kartu dan virtual account).
+              Pembayaran e-wallet dan bank diproses aman lewat Midtrans.
             </p>
             <button type="submit" className="tombol-pink" disabled={membuat}>{membuat ? "Membuat pesanan…" : "Buat Pesanan"}</button>
           </form>
